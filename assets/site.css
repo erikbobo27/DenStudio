@@ -219,3 +219,4 @@ footer .wrap { display: grid; gap: 40px; }
   .nav ul::-webkit-scrollbar { display: none; }
   .nav ul a { white-space: nowrap; display: inline-block; padding-block: 6px; }
 }
+.hero + section { border-top: 0; }
