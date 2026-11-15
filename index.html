@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PhiloBio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="PhiloBio designs, measures and maintains biophilic interiors: plants, light, air and water arranged around human biology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: a measured instrument panel. Full-bleed dark bands, a 12-column grid ruled with hairlines,
+   mono labels for every reading, and one colour moment: the circadian Kelvin ramp (1800K amber to 6500K daylight). */
+:root {
+  --void: #07090A;          /* page ground */
+  --panel: #0E1213;         /* raised bands */
+  --rule: rgba(214, 226, 222, .13);
+  --fg: #E4EAE7;            /* primary text */
+  --mute: #8C9894;          /* secondary text */
+  --leaf: #9FBFAE;          /* chlorophyll-grey: labels, active states */
+  --k-warm: #FF9C4A;        /* ~1800 K */
+  --k-mid: #FFE2B8;         /* ~4000 K */
+  --k-cool: #CFE3FF;        /* ~6500 K */
+  --kelvin: linear-gradient(90deg, var(--k-warm), var(--k-mid) 50%, var(--k-cool));
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --wrap: 1240px;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--void); }
+body { margin: 0; background: var(--void); color: var(--fg); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--void); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--k-mid); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.label { font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--leaf); }
+.label.mute { color: var(--mute); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.04; font-stretch: 112%; }
+h3 { font-size: 21px; line-height: 1.2; font-stretch: 108%; }
+p { margin: 0; }
+.lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--mute); max-width: 60ch; }
+section { border-top: 1px solid var(--rule); }
+.band { padding-block: clamp(72px, 10vw, 140px); }
+.head { display: grid; gap: 20px; max-width: 820px; margin-bottom: clamp(40px, 6vw, 72px); }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(7, 9, 10, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
+.mark { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.mark svg { width: 26px; height: 26px; }
+.mark span { font: 600 15px/1 var(--display); font-stretch: 125%; letter-spacing: .32em; }
+.nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+.nav ul a { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); text-decoration: none; transition: color .2s; }
+.nav ul a:hover { color: var(--fg); }
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px; border: 1px solid var(--fg); background: var(--fg); color: var(--void); font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: transparent; color: var(--fg); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--rule); }
+.btn.ghost:hover { border-color: var(--fg); }
+.btn .arr { transition: transform .2s; }
+.btn:hover .arr { transform: translateX(4px); }
+.nav .btn { padding: 11px 16px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-top: 0; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; padding-block: clamp(72px, 11vw, 150px) clamp(48px, 7vw, 96px); }
+.hero h1 { font-size: clamp(42px, 7.4vw, 104px); line-height: .95; font-weight: 500; font-stretch: 118%; letter-spacing: -.025em; }
+.hero h1 em { font-style: normal; background: var(--kelvin); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .copy { display: grid; gap: 32px; align-content: start; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.spec { align-self: end; justify-self: end; width: min(100%, 340px); border: 1px solid var(--rule); background: rgba(14, 18, 19, .72); backdrop-filter: blur(6px); }
+.spec header { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.spec dl { margin: 0; display: grid; grid-template-columns: 1fr auto; }
+.spec dt, .spec dd { margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--rule); font: 400 13px/1.3 var(--mono); }
+.spec dt { color: var(--mute); }
+.spec dd { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
+.spec .note { padding: 10px 16px; font: 400 11px/1.5 var(--mono); color: var(--mute); }
+.ramp { height: 2px; background: var(--kelvin); }
+
+/* thesis */
+.thesis .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+.thesis blockquote { margin: 0; font: 400 clamp(26px, 3.4vw, 44px)/1.18 var(--display); font-stretch: 104%; letter-spacing: -.01em; text-wrap: balance; }
+.thesis blockquote b { font-weight: 500; color: var(--k-mid); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--rule); }
+.stat { padding: 24px 24px 0 0; display: grid; gap: 8px; }
+.stat + .stat { padding-left: 24px; border-left: 1px solid var(--rule); }
+.stat b { font: 500 clamp(36px, 4.4vw, 56px)/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--mute); font-size: 14px; }
+
+/* evidence */
+.evidence { background: var(--panel); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.cell { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.cell .fig { font: 500 clamp(30px, 3.2vw, 42px)/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.cell p { color: var(--mute); font-size: 15px; }
+.cell cite { font: 400 11px/1.5 var(--mono); font-style: normal; color: var(--leaf); letter-spacing: .04em; }
+.cell .so { color: var(--fg); font-size: 14px; padding-top: 14px; border-top: 1px dashed var(--rule); }
+.cell.candid { background: rgba(255, 226, 184, .04); }
+
+/* services */
+.phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.phase { padding: 28px 24px 36px 0; display: grid; gap: 18px; align-content: start; min-width: 0; }
+.phase + .phase { padding-left: 24px; border-left: 1px solid var(--rule); }
+.phase .n { display: flex; justify-content: space-between; align-items: baseline; }
+.phase .n b { font: 500 13px/1 var(--mono); color: var(--mute); }
+.phase ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.phase li { padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15px; display: grid; gap: 2px; }
+.phase li small { color: var(--mute); font-size: 13px; }
+.phase .bar { height: 2px; background: var(--kelvin); transform-origin: left; }
+
+/* care */
+.care .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.visit { border: 1px solid var(--rule); }
+.visit header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
+.visit ol { list-style: none; margin: 0; padding: 0; counter-reset: v; }
+.visit li { counter-increment: v; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
+.visit li:last-child { border-bottom: 0; }
+.visit li::before { content: counter(v, decimal-leading-zero); font: 400 12px/1.6 var(--mono); color: var(--mute); }
+.visit li span { display: grid; gap: 2px; }
+.visit li small { color: var(--mute); font-size: 14px; }
+
+/* specimens */
+.specimens { background: var(--panel); }
+.shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.sp { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; grid-template-rows: 300px auto; min-width: 0; }
+.sp figure { margin: 0; display: grid; place-items: end center; padding: 24px 24px 0; background: radial-gradient(60% 55% at 50% 72%, rgba(159, 191, 174, .12), transparent 70%); overflow: hidden; }
+.sp img { max-height: 270px; width: auto; object-fit: contain; filter: saturate(.82) contrast(1.04); transition: transform .5s ease; }
+.sp:hover img { transform: translateY(-6px) scale(1.02); }
+.sp .data { padding: 18px 20px 22px; display: grid; gap: 10px; border-top: 1px solid var(--rule); }
+.sp .data i { font-style: italic; color: var(--mute); font-size: 14px; }
+.sp dl { margin: 0; display: grid; grid-template-columns: 1fr auto; row-gap: 6px; font: 400 12px/1.3 var(--mono); }
+.sp dt { color: var(--mute); }
+.sp dd { margin: 0; text-align: right; }
+.meter { letter-spacing: 2px; color: var(--leaf); }
+.meter s { text-decoration: none; color: var(--rule); }
+
+/* about */
+.about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 96px); }
+.about .body { display: grid; gap: 20px; color: var(--mute); font-size: 17px; max-width: 64ch; }
+.about .body strong { color: var(--fg); font-weight: 500; }
+.etym { font: 400 13px/1.7 var(--mono); color: var(--mute); border-left: 2px solid; border-image: var(--kelvin) 1; padding-left: 16px; }
+.etym b { color: var(--fg); font-weight: 500; }
+
+/* contact */
+.contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); }
+form { display: grid; gap: 18px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.f { display: grid; gap: 8px; min-width: 0; }
+.f input, .f select, .f textarea { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--rule); color: var(--fg); font: 400 16px/1.4 var(--body); padding: 10px 0; border-radius: 0; }
+.f select option { background: var(--panel); }
+.f textarea { resize: vertical; min-height: 96px; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-bottom-color: var(--k-mid); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+.chips legend { margin-bottom: 10px; padding: 0; }
+.chips label { cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: inline-block; padding: 8px 12px; border: 1px solid var(--rule); font: 400 12px/1 var(--mono); color: var(--mute); transition: all .15s; }
+.chips input:checked + span { border-color: var(--k-mid); color: var(--fg); background: rgba(255, 226, 184, .07); }
+.chips input:focus-visible + span { outline: 2px solid var(--k-mid); outline-offset: 2px; }
+#formNote { font: 400 13px/1.5 var(--mono); color: var(--leaf); min-height: 1.5em; }
+
+/* footer */
+footer { border-top: 1px solid var(--rule); padding-block: 48px 64px; }
+footer .wrap { display: grid; gap: 40px; }
+.refs { columns: 2; column-gap: 48px; font: 400 12px/1.6 var(--mono); color: var(--mute); padding: 0; margin: 0; list-style: none; }
+.refs li { break-inside: avoid; margin-bottom: 10px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--mute); font: 400 12px/1 var(--mono); letter-spacing: .08em; }
+
+
+@media (max-width: 980px) {
+  .nav ul { display: none; }
+  .hero .wrap, .thesis .wrap, .care .wrap, .about .wrap, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+  .spec { justify-self: start; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phase:nth-child(3) { padding-left: 0; border-left: 0; }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .nav .btn { display: none; }
+  .grid, .phases, .shelf, .row { grid-template-columns: minmax(0, 1fr); }
+  .phase, .phase + .phase { padding-left: 0; border-left: 0; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stat, .stat + .stat { padding-left: 0; border-left: 0; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+  .refs { columns: 1; }
+  .sp { grid-template-rows: 240px auto; }
+  .sp img { max-height: 210px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sp img, .btn .arr { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="PhiloBio home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="13" cy="13" r="11.5" opacity=".35"/><path d="M13 23.5V9.5"/><path d="M13 14c-4.5 0-7-2.6-7-7 4.4 0 7 2.5 7 7Z"/><path d="M13 11.5c0-4.2 2.4-6.6 6.6-6.6 0 4.2-2.4 6.6-6.6 6.6Z"/></g></svg>
+      <span>PHILOBIO</span>
+    </a>
+    <ul>
+      <li><a href="#thesis">Thesis</a></li>
+      <li><a href="#evidence">Evidence</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#care">Care</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a class="btn" href="#contact">Consultation <span class="arr">→</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="copy">
+      <span class="label">Biophilic design · Environmental health</span>
+      <h1>Living systems for <em>the spaces you live in.</em></h1>
+      <p class="lede">PhiloBio designs, measures and maintains interiors built around human biology: plants, light, air and water, tuned to the way your body actually works.</p>
+      <div class="ctas">
+        <a class="btn" href="#contact">Book a consultation <span class="arr">→</span></a>
+        <a class="btn ghost" href="#evidence">See the evidence</a>
+      </div>
+    </div>
+    <aside class="spec" aria-label="Example room readout">
+      <header><span class="label">Room readout</span><span class="label mute" id="clock">14:00</span></header>
+      <dl>
+        <dt>CO₂</dt><dd id="r-co2">612 ppm</dd>
+        <dt>O₂</dt><dd id="r-o2">20.9 %</dd>
+        <dt>Relative humidity</dt><dd id="r-rh">47 %</dd>
+        <dt>Illuminance</dt><dd id="r-lux">640 lux</dd>
+        <dt>Colour temperature</dt><dd id="r-k">5200 K</dd>
+      </dl>
+      <div class="ramp" aria-hidden="true"></div>
+      <p class="note">Illustrative values for a well-tuned room over a day. Your consultation measures your real ones.</p>
+    </aside>
+  </div>
+</header>
+
+<section id="thesis" class="thesis band">
+  <div class="wrap">
+    <span class="label">Thesis</span>
+    <div class="rise">
+      <blockquote>Human physiology was shaped outdoors, under open sky and among living things. Today the average person spends <b>about 90% of their life indoors</b>. PhiloBio brings back the inputs the body still expects: daylight-shaped light, fresh air, humidity and living green.</blockquote>
+      <div class="stats">
+        <div class="stat"><b>~90%</b><span>of time spent indoors in the US (EPA national activity survey)</span></div>
+        <div class="stat"><b>24 h</b><span>light-dark cycle that sets the body clock and hormone timing</span></div>
+        <div class="stat"><b>40–60%</b><span>humidity range linked to the fewest health risks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" class="evidence band">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Evidence</span>
+      <h2>Every intervention starts with a study, a measurement, or both.</h2>
+      <p class="lede">We design from peer-reviewed research and verify the results with sensors in your space. Where the evidence is weak, we say so.</p>
+    </div>
+    <div class="grid">
+      <article class="cell rise">
+        <span class="label">Air · CO₂</span>
+        <div class="fig">−50%</div>
+        <p>Cognitive test scores were 15% lower at about 945 ppm CO₂ and 50% lower at about 1,400 ppm, compared with well-ventilated conditions.</p>
+        <cite>Allen et al., 2016 · Environmental Health Perspectives</cite>
+        <p class="so">So we measure CO₂ before designing anything.</p>
+      </article>
+      <article class="cell rise">
+        <span class="label">Light · Circadian</span>
+        <div class="fig">Melatonin ↓</div>
+        <p>Ordinary room light in the hours before bed suppressed melatonin and shortened its nightly duration compared with dim light.</p>
+        <cite>Gooley et al., 2011 · J. Clin. Endocrinology &amp; Metabolism</cite>
+        <p class="so">So our lighting is bright and cool by day, and warm and dim at night.</p>
+      </article>
+      <article class="cell rise">
+        <span class="label">Recovery · View of nature</span>
+        <div class="fig">7.96 vs 8.70 days</div>
+        <p>Surgical patients whose window looked onto trees had shorter hospital stays and needed fewer strong painkillers than those facing a brick wall.</p>
+        <cite>Ulrich, 1984 · Science</cite>
+        <p class="so">So we treat sight lines to greenery as a design input, not decoration.</p>
+      </article>
+      <article class="cell rise">
+        <span class="label">Stress · Plant contact</span>
+        <div class="fig">Stress ↓</div>
+        <p>Working with indoor plants lowered physiological stress (blood pressure and nervous-system activity) compared with an equivalent computer task.</p>
+        <cite>Lee et al., 2015 · J. Physiological Anthropology</cite>
+        <p class="so">So plants go where you spend your hours, within reach.</p>
+      </article>
+      <article class="cell rise">
+        <span class="label">Phytoncides · Immune markers</span>
+        <div class="fig">NK activity ↑</div>
+        <p>In a small study, sleeping in hotel rooms diffused with tree essential oils was associated with higher natural killer cell activity and lower stress hormones.</p>
+        <cite>Li et al., 2009 · Int. J. Immunopathology &amp; Pharmacology</cite>
+        <p class="so">So we use conifers and aromatic diffusion where they fit, and call this an early finding.</p>
+      </article>
+      <article class="cell rise">
+        <span class="label">Humidity</span>
+        <div class="fig">40–60% RH</div>
+        <p>A review of indoor humidity found the middle range minimises viruses, bacteria, mites and respiratory irritation at the same time.</p>
+        <cite>Sterling, Arundel &amp; Sterling, 1985 · ASHRAE Transactions</cite>
+        <p class="so">So we add misting and high-transpiration plants where air runs dry.</p>
+      </article>
+      <article class="cell rise">
+        <span class="label">Productivity</span>
+        <div class="fig">+15%</div>
+        <p>Adding plants to sparse offices raised measured productivity by about 15% across field experiments.</p>
+        <cite>Nieuwenhuis et al., 2014 · J. Experimental Psychology: Applied</cite>
+        <p class="so">So home offices get their own planting plan.</p>
+      </article>
+      <article class="cell rise candid">
+        <span class="label">What plants can't do</span>
+        <div class="fig">10–1000 / m²</div>
+        <p>Matching normal ventilation would take 10 to 1,000 plants per square metre. Plants alone do not clean a room's air.</p>
+        <cite>Cummings &amp; Waring, 2019 · J. Exposure Science &amp; Env. Epidemiology</cite>
+        <p class="so">So we pair plants with monitoring and ventilation advice instead of overselling them.</p>
+      </article>
+      <article class="cell rise">
+        <span class="label">Framework</span>
+        <div class="fig">14 patterns</div>
+        <p>Biophilic design is a defined discipline: visual and non-visual connection with nature, dynamic light, airflow, water, natural materials, prospect and refuge.</p>
+        <cite>Terrapin Bright Green, 2014 · 14 Patterns of Biophilic Design</cite>
+        <p class="so">So every PhiloBio plan maps to named patterns, not taste alone.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="band">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Services</span>
+      <h2>Measure. Design. Install. Sustain.</h2>
+      <p class="lede">Each project runs through four stages. You can start at any of them.</p>
+    </div>
+    <div class="phases">
+      <div class="phase rise">
+        <div class="n"><span class="label">Measure</span><b>01</b></div>
+        <div class="bar"></div>
+        <h3>Environmental consultation</h3>
+        <ul>
+          <li>CO₂ monitoring<small>Ventilation and cognitive-load baseline</small></li>
+          <li>O₂ monitoring<small>Air composition in closed rooms</small></li>
+          <li>Light monitoring<small>Lux and colour temperature across the day</small></li>
+          <li>Humidity and temperature<small>Comfort and plant viability</small></li>
+          <li>Findings report<small>What to change, ranked by impact</small></li>
+        </ul>
+      </div>
+      <div class="phase rise">
+        <div class="n"><span class="label">Design</span><b>02</b></div>
+        <div class="bar"></div>
+        <h3>Biophilic design</h3>
+        <ul>
+          <li>Full design process<small>Brief, concept and plan for each room</small></li>
+          <li>Species selection<small>Matched to your light, humidity, pets and routine</small></li>
+          <li>Photo-real visualisation<small>See plants and vessels in your own room first</small></li>
+          <li>Lighting program<small>A circadian schedule for every room</small></li>
+        </ul>
+      </div>
+      <div class="phase rise">
+        <div class="n"><span class="label">Install</span><b>03</b></div>
+        <div class="bar"></div>
+        <h3>Installation</h3>
+        <ul>
+          <li>Plant installs<small>Floor, tabletop and hanging plants, sourced and placed</small></li>
+          <li>Circadian lighting retrofits<small>Tunable fixtures and scheduling in existing homes</small></li>
+          <li>Misting systems<small>Local humidity around plant features</small></li>
+          <li>Diffusers<small>Phytoncide-rich botanical aromatics</small></li>
+          <li>Light features<small>Grow lights and accent light that support the plan</small></li>
+          <li>Vessel curation<small>Planters selected and sold for each piece</small></li>
+        </ul>
+      </div>
+      <div class="phase rise">
+        <div class="n"><span class="label">Sustain</span><b>04</b></div>
+        <div class="bar"></div>
+        <h3>Continuing care</h3>
+        <ul>
+          <li>Monthly wellness checks<small>Every plant, every visit</small></li>
+          <li>Repotting and replacement<small>Included in the subscription</small></li>
+          <li>Sensor reviews<small>Air and light readings over time</small></li>
+          <li>Seasonal adjustments<small>Light and water shift with the year</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="care" class="care band">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <span class="label">Continuing care subscription</span>
+      <h2>A living system needs maintenance. We handle it.</h2>
+      <p class="lede">Once a month a PhiloBio specialist visits, checks every plant and its environment, and fixes what needs fixing. You don't water on a schedule or replace a plant that didn't make it.</p>
+      <div><a class="btn ghost" href="#contact">Ask about care plans <span class="arr">→</span></a></div>
+    </div>
+    <div class="visit rise">
+      <header><span class="label">Monthly visit</span><span class="label mute">Every 30 days</span></header>
+      <ol>
+        <li><span>Health inspection<small>Leaves, roots, pests and growth on every plant</small></span></li>
+        <li><span>Watering calibration<small>Soil moisture checked and the schedule adjusted</small></span></li>
+        <li><span>Pruning and cleaning<small>Dust-free leaves photosynthesise and transpire better</small></span></li>
+        <li><span>Repotting<small>When roots outgrow the vessel</small></span></li>
+        <li><span>Replacement<small>Any plant in decline is swapped out</small></span></li>
+        <li><span>Environment review<small>Light, humidity and CO₂ readings compared with last month</small></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="specimens" class="specimens band">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Specimens and vessels</span>
+      <h2>Chosen for the room, then for the body.</h2>
+      <p class="lede">Each plant is selected for what it does as well as how it looks: transpiration, aromatic compounds, night-time gas exchange, and how much light it needs. Vessels are curated to match and are available to buy.</p>
+    </div>
+    <div class="shelf">
+      <article class="sp rise">
+        <figure><img src="assets/fern.webp" alt="A fern with arching fronds" width="576" height="297"></figure>
+        <div class="data"><h3>Fern</h3><i>Nephrolepis and kin</i>
+          <dl><dt>Humidity</dt><dd class="meter">●●●</dd><dt>Lab air tests</dt><dd class="meter">●●●</dd><dt>Light</dt><dd>Medium</dd></dl></div>
+      </article>
+      <article class="sp rise">
+        <figure><img src="assets/pine.webp" alt="A young pine" width="408" height="667"></figure>
+        <div class="data"><h3>Pine</h3><i>Pinus sapling</i>
+          <dl><dt>Phytoncides</dt><dd class="meter">●●●</dd><dt>Humidity</dt><dd class="meter">●<s>●●</s></dd><dt>Light</dt><dd>Full sun</dd></dl></div>
+      </article>
+      <article class="sp rise">
+        <figure><img src="assets/haworthia.webp" alt="A haworthia succulent rosette" width="482" height="440"></figure>
+        <div class="data"><h3>Haworthia</h3><i>CAM succulent</i>
+          <dl><dt>Night O₂ release</dt><dd>Yes</dd><dt>Water use</dt><dd class="meter">●<s>●●</s></dd><dt>Light</dt><dd>Bright</dd></dl></div>
+      </article>
+      <article class="sp rise">
+        <figure><img src="assets/heartleaf.webp" alt="A trailing heartleaf vine in a hanging charcoal pot" width="255" height="760"></figure>
+        <div class="data"><h3>Heartleaf vine</h3><i>Hanging, pothos type</i>
+          <dl><dt>Lab air tests</dt><dd class="meter">●●●</dd><dt>Humidity</dt><dd class="meter">●●<s>●</s></dd><dt>Light</dt><dd>Low–bright</dd></dl></div>
+      </article>
+      <article class="sp rise">
+        <figure><img src="assets/vessel-sand.webp" alt="A calathea in a sand-coloured stone vessel" width="404" height="610"></figure>
+        <div class="data"><h3>Calathea · sand stone</h3><i>Leaves fold at night</i>
+          <dl><dt>Humidity</dt><dd class="meter">●●●</dd><dt>Pet safe</dt><dd>Yes</dd><dt>Light</dt><dd>Medium</dd></dl></div>
+      </article>
+      <article class="sp rise">
+        <figure><img src="assets/pachira.webp" alt="A money tree with a braided trunk" width="397" height="684"></figure>
+        <div class="data"><h3>Money tree</h3><i>Pachira aquatica</i>
+          <dl><dt>Canopy</dt><dd>Indoor tree</dd><dt>Pet safe</dt><dd>Yes</dd><dt>Light</dt><dd>Bright</dd></dl></div>
+      </article>
+      <article class="sp rise">
+        <figure><img src="assets/vessel-urn.webp" alt="An arrowhead vine in a classical urn" width="445" height="672"></figure>
+        <div class="data"><h3>Arrowhead vine · urn</h3><i>Syngonium podophyllum</i>
+          <dl><dt>Lab air tests</dt><dd class="meter">●●<s>●</s></dd><dt>Growth</dt><dd>Fast</dd><dt>Light</dt><dd>Medium</dd></dl></div>
+      </article>
+      <article class="sp rise">
+        <figure><img src="assets/vessel-ribbed.webp" alt="A succulent in a ribbed ceramic vessel" width="406" height="615"></figure>
+        <div class="data"><h3>Haworthia · white ceramic</h3><i>Bedside planting</i>
+          <dl><dt>Night O₂ release</dt><dd>Yes</dd><dt>Pet safe</dt><dd>Yes</dd><dt>Light</dt><dd>Bright</dd></dl></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about band">
+  <div class="wrap">
+    <div style="display:grid;gap:28px;align-content:start">
+      <span class="label">About</span>
+      <h2>Nature as infrastructure for human health.</h2>
+      <p class="etym"><b>philo-</b> love of &nbsp;+&nbsp; <b>bio</b> life.<br>Biophilia: the inborn pull toward living systems. The term was coined by Erich Fromm and made a scientific hypothesis by E. O. Wilson in 1984.</p>
+    </div>
+    <div class="body rise">
+      <p><strong>Your body runs on signals from its environment.</strong> Light sets your circadian clock, which times sleep, hormones, digestion and alertness. The air you breathe affects how clearly you think. Humidity shapes your airways and skin. Contact with living things measurably lowers stress.</p>
+      <p>Most homes were never designed with any of this in mind. PhiloBio treats these signals as inputs you can tune. We measure them, design living systems around them and keep those systems healthy over time.</p>
+      <p>The approach borrows from biohacking: measure, intervene, measure again. The tools are older than any gadget: plants chosen for transpiration and aromatic compounds, light that follows the sun's colour across the day, water and humidity, and natural materials. The result is a home that looks like a garden and works like a health system.</p>
+      <p><strong>We stay evidence-led.</strong> Where research is strong we build on it. Where it's early, as with much of the phytoncide work, we say so. Where plants can't do the job alone, as with air purification, we tell you what will.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact band" style="background:var(--panel)">
+  <div class="wrap">
+    <div style="display:grid;gap:24px;align-content:start">
+      <span class="label">Consultation</span>
+      <h2>Start with a measurement.</h2>
+      <p class="lede">Tell us about your space. A first consultation includes an environmental reading and a conversation about how you live in it.</p>
+    </div>
+    <form id="consult" novalidate>
+      <div class="row">
+        <div class="f"><label class="label mute" for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="f"><label class="label mute" for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="f"><label class="label mute" for="fSpace">Space</label>
+        <select id="fSpace" name="space"><option>Home</option><option>Home office</option><option>Bedroom</option><option>Whole home</option><option>Workplace</option></select></div>
+      <fieldset class="chips">
+        <legend class="label mute">Interested in</legend>
+        <label><input type="checkbox" id="iMeasure" name="i" value="Measurement"><span>Air and light measurement</span></label>
+        <label><input type="checkbox" id="iDesign" name="i" value="Design"><span>Biophilic design</span></label>
+        <label><input type="checkbox" id="iPlants" name="i" value="Plants"><span>Plant installation</span></label>
+        <label><input type="checkbox" id="iLight" name="i" value="Lighting"><span>Circadian lighting</span></label>
+        <label><input type="checkbox" id="iMist" name="i" value="Humidity"><span>Misting and humidity</span></label>
+        <label><input type="checkbox" id="iCare" name="i" value="Care"><span>Monthly care</span></label>
+        <label><input type="checkbox" id="iVessels" name="i" value="Vessels"><span>Vessels</span></label>
+      </fieldset>
+      <div class="f"><label class="label mute" for="fMsg">About your space</label><textarea id="fMsg" name="message" placeholder="Rooms, light, how you use them, any plants you already have"></textarea></div>
+      <div><button class="btn" type="submit">Request consultation <span class="arr">→</span></button></div>
+      <p id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="display:grid;gap:14px">
+      <span class="label mute">References</span>
+      <ol class="refs">
+        <li>Allen J. G. et al. (2016). Associations of cognitive function scores with CO₂, ventilation and VOC exposures in office workers. Environmental Health Perspectives 124(6).</li>
+        <li>Cummings B. E., Waring M. S. (2019). Potted plants do not improve indoor air quality. J. Exposure Science &amp; Environmental Epidemiology 30.</li>
+        <li>Gooley J. J. et al. (2011). Exposure to room light before bedtime suppresses melatonin onset and shortens melatonin duration in humans. J. Clin. Endocrinol. Metab. 96(3).</li>
+        <li>Klepeis N. E. et al. (2001). The National Human Activity Pattern Survey (NHAPS). J. Exposure Analysis &amp; Environmental Epidemiology 11.</li>
+        <li>Lee M. S. et al. (2015). Interaction with indoor plants may reduce psychological and physiological stress. J. Physiological Anthropology 34.</li>
+        <li>Li Q. et al. (2009). Effect of phytoncide from trees on human natural killer cell function. Int. J. Immunopathology &amp; Pharmacology 22(4).</li>
+        <li>Nieuwenhuis M. et al. (2014). The relative benefits of green versus lean office space. J. Experimental Psychology: Applied 20(3).</li>
+        <li>Sterling E. M., Arundel A., Sterling T. D. (1985). Criteria for human exposure to humidity in occupied buildings. ASHRAE Transactions 91(1).</li>
+        <li>Terrapin Bright Green (2014). 14 Patterns of Biophilic Design.</li>
+        <li>Ulrich R. S. (1984). View through a window may influence recovery from surgery. Science 224.</li>
+      </ol>
+    </div>
+    <div class="ramp" aria-hidden="true"></div>
+    <div class="foot"><span>© 2026 PhiloBio</span><span>Biophilic design · Environmental health · Continuing care</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  /* hero field: phyllotaxis, the 137.5° golden-angle packing plants use for leaves and seeds,
+     lit by a light source whose colour drifts along the circadian Kelvin ramp */
+  const cv = document.getElementById("field"), x = cv.getContext("2d");
+  const GA = Math.PI * (3 - Math.sqrt(5)), N = 900;
+  let W = 0, H = 0, dpr = 1, t0 = performance.now();
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+  const kel = u => { // 0 = 1800K amber, 1 = 6500K daylight
+    const a = [255, 156, 74], b = [255, 226, 184], c = [207, 227, 255], m = u < .5 ? [a, b, u * 2] : [b, c, (u - .5) * 2];
+    return m[0].map((v, i) => Math.round(v + (m[1][i] - v) * m[2]));
+  };
+  function draw(now) {
+    const s = (now - t0) / 1000;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    const cx = W > 980 ? W * .74 : W * .62, cy = H * .5, R = Math.max(W, H) * .52;
+    const day = (Math.sin(s * .09) + 1) / 2, [r, g, b] = kel(day);
+    const glow = x.createRadialGradient(cx, cy, 0, cx, cy, R * .9);
+    glow.addColorStop(0, `rgba(${r},${g},${b},.10)`); glow.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = glow; x.fillRect(0, 0, W, H);
+    const rot = reduce ? 0 : s * .02;
+    for (let i = 1; i < N; i++) {
+      const k = i / N, rad = Math.sqrt(k) * R, th = i * GA + rot;
+      const px = cx + Math.cos(th) * rad, py = cy + Math.sin(th) * rad * .92;
+      if (px < -10 || px > W + 10 || py < -10 || py > H + 10) continue;
+      const pulse = reduce ? .5 : (Math.sin(s * 1.1 - k * 9) + 1) / 2;
+      const al = (1 - k) * .55 * (.35 + .65 * pulse);
+      x.fillStyle = i % 13 === 0 ? `rgba(${r},${g},${b},${al + .1})` : `rgba(190,214,204,${al * .7})`;
+      x.beginPath(); x.arc(px, py, .6 + (1 - k) * 1.8, 0, 6.283); x.fill();
+    }
+    // fade the field behind the headline
+    const fade = x.createLinearGradient(0, 0, W * .7, 0);
+    fade.addColorStop(0, "rgba(7,9,10,.92)"); fade.addColorStop(1, "rgba(7,9,10,0)");
+    x.fillStyle = fade; x.fillRect(0, 0, W, H);
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); addEventListener("resize", size); requestAnimationFrame(draw);
+
+  /* readout: walks through an illustrative day in a well-tuned room */
+  const day = [
+    [7, 820, 45, 300, 3000], [10, 640, 47, 650, 5200], [14, 612, 47, 640, 5200], [17, 700, 46, 420, 4000],
+    [20, 760, 46, 180, 2700], [22, 680, 47, 40, 1900]
+  ];
+  let di = 2;
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  function tick() {
+    const [h, co2, rh, lux, k] = day[di];
+    set("clock", String(h).padStart(2, "0") + ":00"); set("r-co2", co2 + " ppm"); set("r-rh", rh + " %"); set("r-lux", lux + " lux"); set("r-k", k + " K");
+    di = (di + 1) % day.length;
+  }
+  if (!reduce) setInterval(tick, 3200);
+
+  /* consultation form: not connected to a mail service yet */
+  const f = document.getElementById("consult"), note = document.getElementById("formNote");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = f.elements.name.value.trim(), email = f.elements.email.value.trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { note.textContent = "Add your name and a valid email address."; return; }
+    note.textContent = "Thanks, " + name.split(" ")[0] + ". This preview form isn't connected yet, so nothing was sent.";
+  });
+})();
+</script>
+</body>
+</html>
