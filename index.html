@@ -9,194 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
-<style>
-/* Layout: a measured instrument panel. Full-bleed dark bands, a 12-column grid ruled with hairlines,
-   mono labels for every reading, and one colour moment: the circadian Kelvin ramp (1800K amber to 6500K daylight). */
-:root {
-  --void: #07090A;          /* page ground */
-  --panel: #0E1213;         /* raised bands */
-  --rule: rgba(214, 226, 222, .13);
-  --fg: #E4EAE7;            /* primary text */
-  --mute: #8C9894;          /* secondary text */
-  --leaf: #9FBFAE;          /* chlorophyll-grey: labels, active states */
-  --k-warm: #FF9C4A;        /* ~1800 K */
-  --k-mid: #FFE2B8;         /* ~4000 K */
-  --k-cool: #CFE3FF;        /* ~6500 K */
-  --kelvin: linear-gradient(90deg, var(--k-warm), var(--k-mid) 50%, var(--k-cool));
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --wrap: 1240px;
-  color-scheme: dark;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--void); }
-body { margin: 0; background: var(--void); color: var(--fg); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--void); }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--k-mid); outline-offset: 3px; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-.label { font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--leaf); }
-.label.mute { color: var(--mute); }
-h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
-h2 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.04; font-stretch: 112%; }
-h3 { font-size: 21px; line-height: 1.2; font-stretch: 108%; }
-p { margin: 0; }
-.lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--mute); max-width: 60ch; }
-section { border-top: 1px solid var(--rule); }
-.band { padding-block: clamp(72px, 10vw, 140px); }
-.head { display: grid; gap: 20px; max-width: 820px; margin-bottom: clamp(40px, 6vw, 72px); }
-
-/* nav */
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(7, 9, 10, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
-.mark { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.mark svg { width: 26px; height: 26px; }
-.mark span { font: 600 15px/1 var(--display); font-stretch: 125%; letter-spacing: .32em; }
-.nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
-.nav ul a { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); text-decoration: none; transition: color .2s; }
-.nav ul a:hover { color: var(--fg); }
-.btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px; border: 1px solid var(--fg); background: var(--fg); color: var(--void); font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
-.btn:hover { background: transparent; color: var(--fg); }
-.btn.ghost { background: transparent; color: var(--fg); border-color: var(--rule); }
-.btn.ghost:hover { border-color: var(--fg); }
-.btn .arr { transition: transform .2s; }
-.btn:hover .arr { transform: translateX(4px); }
-.nav .btn { padding: 11px 16px; }
-
-/* hero */
-.hero { position: relative; overflow: hidden; border-top: 0; }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; padding-block: clamp(72px, 11vw, 150px) clamp(48px, 7vw, 96px); }
-.hero h1 { font-size: clamp(42px, 7.4vw, 104px); line-height: .95; font-weight: 500; font-stretch: 118%; letter-spacing: -.025em; }
-.hero h1 em { font-style: normal; background: var(--kelvin); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero .copy { display: grid; gap: 32px; align-content: start; }
-.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.spec { align-self: end; justify-self: end; width: min(100%, 340px); border: 1px solid var(--rule); background: rgba(14, 18, 19, .72); backdrop-filter: blur(6px); }
-.spec header { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
-.spec dl { margin: 0; display: grid; grid-template-columns: 1fr auto; }
-.spec dt, .spec dd { margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--rule); font: 400 13px/1.3 var(--mono); }
-.spec dt { color: var(--mute); }
-.spec dd { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg); }
-.spec .note { padding: 10px 16px; font: 400 11px/1.5 var(--mono); color: var(--mute); }
-.ramp { height: 2px; background: var(--kelvin); }
-
-/* thesis */
-.thesis .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
-.thesis blockquote { margin: 0; font: 400 clamp(26px, 3.4vw, 44px)/1.18 var(--display); font-stretch: 104%; letter-spacing: -.01em; text-wrap: balance; }
-.thesis blockquote b { font-weight: 500; color: var(--k-mid); }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--rule); }
-.stat { padding: 24px 24px 0 0; display: grid; gap: 8px; }
-.stat + .stat { padding-left: 24px; border-left: 1px solid var(--rule); }
-.stat b { font: 500 clamp(36px, 4.4vw, 56px)/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
-.stat span { color: var(--mute); font-size: 14px; }
-
-/* evidence */
-.evidence { background: var(--panel); }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
-.cell { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
-.cell .fig { font: 500 clamp(30px, 3.2vw, 42px)/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
-.cell p { color: var(--mute); font-size: 15px; }
-.cell cite { font: 400 11px/1.5 var(--mono); font-style: normal; color: var(--leaf); letter-spacing: .04em; }
-.cell .so { color: var(--fg); font-size: 14px; padding-top: 14px; border-top: 1px dashed var(--rule); }
-.cell.candid { background: rgba(255, 226, 184, .04); }
-
-/* services */
-.phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
-.phase { padding: 28px 24px 36px 0; display: grid; gap: 18px; align-content: start; min-width: 0; }
-.phase + .phase { padding-left: 24px; border-left: 1px solid var(--rule); }
-.phase .n { display: flex; justify-content: space-between; align-items: baseline; }
-.phase .n b { font: 500 13px/1 var(--mono); color: var(--mute); }
-.phase ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.phase li { padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15px; display: grid; gap: 2px; }
-.phase li small { color: var(--mute); font-size: 13px; }
-.phase .bar { height: 2px; background: var(--kelvin); transform-origin: left; }
-
-/* care */
-.care .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
-.visit { border: 1px solid var(--rule); }
-.visit header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
-.visit ol { list-style: none; margin: 0; padding: 0; counter-reset: v; }
-.visit li { counter-increment: v; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--rule); }
-.visit li:last-child { border-bottom: 0; }
-.visit li::before { content: counter(v, decimal-leading-zero); font: 400 12px/1.6 var(--mono); color: var(--mute); }
-.visit li span { display: grid; gap: 2px; }
-.visit li small { color: var(--mute); font-size: 14px; }
-
-/* specimens */
-.specimens { background: var(--panel); }
-.shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
-.sp { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; grid-template-rows: 300px auto; min-width: 0; }
-.sp figure { margin: 0; display: grid; place-items: end center; padding: 24px 24px 0; background: radial-gradient(60% 55% at 50% 72%, rgba(159, 191, 174, .12), transparent 70%); overflow: hidden; }
-.sp img { max-height: 270px; width: auto; object-fit: contain; filter: saturate(.82) contrast(1.04); transition: transform .5s ease; }
-.sp:hover img { transform: translateY(-6px) scale(1.02); }
-.sp .data { padding: 18px 20px 22px; display: grid; gap: 10px; border-top: 1px solid var(--rule); }
-.sp .data i { font-style: italic; color: var(--mute); font-size: 14px; }
-.sp dl { margin: 0; display: grid; grid-template-columns: 1fr auto; row-gap: 6px; font: 400 12px/1.3 var(--mono); }
-.sp dt { color: var(--mute); }
-.sp dd { margin: 0; text-align: right; }
-.meter { letter-spacing: 2px; color: var(--leaf); }
-.meter s { text-decoration: none; color: var(--rule); }
-
-/* about */
-.about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 96px); }
-.about .body { display: grid; gap: 20px; color: var(--mute); font-size: 17px; max-width: 64ch; }
-.about .body strong { color: var(--fg); font-weight: 500; }
-.etym { font: 400 13px/1.7 var(--mono); color: var(--mute); border-left: 2px solid; border-image: var(--kelvin) 1; padding-left: 16px; }
-.etym b { color: var(--fg); font-weight: 500; }
-
-/* contact */
-.contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); }
-form { display: grid; gap: 18px; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.f { display: grid; gap: 8px; min-width: 0; }
-.f input, .f select, .f textarea { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--rule); color: var(--fg); font: 400 16px/1.4 var(--body); padding: 10px 0; border-radius: 0; }
-.f select option { background: var(--panel); }
-.f textarea { resize: vertical; min-height: 96px; }
-.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-bottom-color: var(--k-mid); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
-.chips legend { margin-bottom: 10px; padding: 0; }
-.chips label { cursor: pointer; }
-.chips input { position: absolute; opacity: 0; pointer-events: none; }
-.chips span { display: inline-block; padding: 8px 12px; border: 1px solid var(--rule); font: 400 12px/1 var(--mono); color: var(--mute); transition: all .15s; }
-.chips input:checked + span { border-color: var(--k-mid); color: var(--fg); background: rgba(255, 226, 184, .07); }
-.chips input:focus-visible + span { outline: 2px solid var(--k-mid); outline-offset: 2px; }
-#formNote { font: 400 13px/1.5 var(--mono); color: var(--leaf); min-height: 1.5em; }
-
-/* footer */
-footer { border-top: 1px solid var(--rule); padding-block: 48px 64px; }
-footer .wrap { display: grid; gap: 40px; }
-.refs { columns: 2; column-gap: 48px; font: 400 12px/1.6 var(--mono); color: var(--mute); padding: 0; margin: 0; list-style: none; }
-.refs li { break-inside: avoid; margin-bottom: 10px; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--mute); font: 400 12px/1 var(--mono); letter-spacing: .08em; }
-
-
-@media (max-width: 980px) {
-  .nav ul { display: none; }
-  .hero .wrap, .thesis .wrap, .care .wrap, .about .wrap, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
-  .spec { justify-self: start; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .phase:nth-child(3) { padding-left: 0; border-left: 0; }
-  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 620px) {
-  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  .nav .btn { display: none; }
-  .grid, .phases, .shelf, .row { grid-template-columns: minmax(0, 1fr); }
-  .phase, .phase + .phase { padding-left: 0; border-left: 0; }
-  .stats { grid-template-columns: minmax(0, 1fr); }
-  .stat, .stat + .stat { padding-left: 0; border-left: 0; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
-  .refs { columns: 1; }
-  .sp { grid-template-rows: 240px auto; }
-  .sp img { max-height: 210px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .sp img, .btn .arr { transition: none; }
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -208,7 +21,7 @@ footer .wrap { display: grid; gap: 40px; }
     </a>
     <ul>
       <li><a href="#thesis">Thesis</a></li>
-      <li><a href="#evidence">Evidence</a></li>
+      <li><a href="evidence.html">Evidence</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#care">Care</a></li>
       <li><a href="#about">About</a></li>
@@ -226,7 +39,7 @@ footer .wrap { display: grid; gap: 40px; }
       <p class="lede">PhilaBio designs, measures and maintains interiors built around human biology: plants, light, air and water, tuned to the way your body actually works.</p>
       <div class="ctas">
         <a class="btn" href="#contact">Book a consultation <span class="arr">→</span></a>
-        <a class="btn ghost" href="#evidence">See the evidence</a>
+        <a class="btn ghost" href="evidence.html">See the evidence</a>
       </div>
     </div>
     <aside class="spec" aria-label="Example room readout">
@@ -258,78 +71,20 @@ footer .wrap { display: grid; gap: 40px; }
   </div>
 </section>
 
-<section id="evidence" class="evidence band">
+<section id="evidence" class="evidence band teaser">
   <div class="wrap">
     <div class="head">
-      <span class="label">Evidence</span>
-      <h2>Every intervention starts with a study, a measurement, or both.</h2>
-      <p class="lede">We design from peer-reviewed research and verify the results with sensors in your space. Where the evidence is weak, we say so.</p>
+      <span class="label">The case for living interiors</span>
+      <h2>Biophilic design is measurable. The numbers are hard to ignore.</h2>
+      <p class="lede">Decades of research link natural light, living plants, fresh air and views of nature to sharper thinking, lower stress, better sleep and faster recovery.</p>
     </div>
-    <div class="grid">
-      <article class="cell rise">
-        <span class="label">Air · CO₂</span>
-        <div class="fig">−50%</div>
-        <p>Cognitive test scores were 15% lower at about 945 ppm CO₂ and 50% lower at about 1,400 ppm, compared with well-ventilated conditions.</p>
-        <cite>Allen et al., 2016 · Environmental Health Perspectives</cite>
-        <p class="so">So we measure CO₂ before designing anything.</p>
-      </article>
-      <article class="cell rise">
-        <span class="label">Light · Circadian</span>
-        <div class="fig">Melatonin ↓</div>
-        <p>Ordinary room light in the hours before bed suppressed melatonin and shortened its nightly duration compared with dim light.</p>
-        <cite>Gooley et al., 2011 · J. Clin. Endocrinology &amp; Metabolism</cite>
-        <p class="so">So our lighting is bright and cool by day, and warm and dim at night.</p>
-      </article>
-      <article class="cell rise">
-        <span class="label">Recovery · View of nature</span>
-        <div class="fig">7.96 vs 8.70 days</div>
-        <p>Surgical patients whose window looked onto trees had shorter hospital stays and needed fewer strong painkillers than those facing a brick wall.</p>
-        <cite>Ulrich, 1984 · Science</cite>
-        <p class="so">So we treat sight lines to greenery as a design input, not decoration.</p>
-      </article>
-      <article class="cell rise">
-        <span class="label">Stress · Plant contact</span>
-        <div class="fig">Stress ↓</div>
-        <p>Working with indoor plants lowered physiological stress (blood pressure and nervous-system activity) compared with an equivalent computer task.</p>
-        <cite>Lee et al., 2015 · J. Physiological Anthropology</cite>
-        <p class="so">So plants go where you spend your hours, within reach.</p>
-      </article>
-      <article class="cell rise">
-        <span class="label">Phytoncides · Immune markers</span>
-        <div class="fig">NK activity ↑</div>
-        <p>In a small study, sleeping in hotel rooms diffused with tree essential oils was associated with higher natural killer cell activity and lower stress hormones.</p>
-        <cite>Li et al., 2009 · Int. J. Immunopathology &amp; Pharmacology</cite>
-        <p class="so">So we use conifers and aromatic diffusion where they fit, and call this an early finding.</p>
-      </article>
-      <article class="cell rise">
-        <span class="label">Humidity</span>
-        <div class="fig">40–60% RH</div>
-        <p>A review of indoor humidity found the middle range minimises viruses, bacteria, mites and respiratory irritation at the same time.</p>
-        <cite>Sterling, Arundel &amp; Sterling, 1985 · ASHRAE Transactions</cite>
-        <p class="so">So we add misting and high-transpiration plants where air runs dry.</p>
-      </article>
-      <article class="cell rise">
-        <span class="label">Productivity</span>
-        <div class="fig">+15%</div>
-        <p>Adding plants to sparse offices raised measured productivity by about 15% across field experiments.</p>
-        <cite>Nieuwenhuis et al., 2014 · J. Experimental Psychology: Applied</cite>
-        <p class="so">So home offices get their own planting plan.</p>
-      </article>
-      <article class="cell rise candid">
-        <span class="label">What plants can't do</span>
-        <div class="fig">10–1000 / m²</div>
-        <p>Matching normal ventilation would take 10 to 1,000 plants per square metre. Plants alone do not clean a room's air.</p>
-        <cite>Cummings &amp; Waring, 2019 · J. Exposure Science &amp; Env. Epidemiology</cite>
-        <p class="so">So we pair plants with monitoring and ventilation advice instead of overselling them.</p>
-      </article>
-      <article class="cell rise">
-        <span class="label">Framework</span>
-        <div class="fig">14 patterns</div>
-        <p>Biophilic design is a defined discipline: visual and non-visual connection with nature, dynamic light, airflow, water, natural materials, prospect and refuge.</p>
-        <cite>Terrapin Bright Green, 2014 · 14 Patterns of Biophilic Design</cite>
-        <p class="so">So every PhilaBio plan maps to named patterns, not taste alone.</p>
-      </article>
+    <div class="case">
+      <div><b>+101%</b><span>cognitive function scores in well-ventilated, low-CO₂ rooms</span><cite>Allen et al., 2016</cite></div>
+      <div><b>+15%</b><span>productivity when plants were added to bare offices</span><cite>Nieuwenhuis et al., 2014</cite></div>
+      <div><b>−12.4%</b><span>cortisol, the stress hormone, in natural settings</span><cite>Park et al., 2010</cite></div>
+      <div><b>+46 min</b><span>sleep per night for workers with daylight at work</span><cite>Boubekri et al., 2014</cite></div>
     </div>
+    <a class="btn" href="evidence.html">See all the evidence <span class="arr">→</span></a>
   </div>
 </section>
 
@@ -514,21 +269,6 @@ footer .wrap { display: grid; gap: 40px; }
 
 <footer>
   <div class="wrap">
-    <div style="display:grid;gap:14px">
-      <span class="label mute">References</span>
-      <ol class="refs">
-        <li>Allen J. G. et al. (2016). Associations of cognitive function scores with CO₂, ventilation and VOC exposures in office workers. Environmental Health Perspectives 124(6).</li>
-        <li>Cummings B. E., Waring M. S. (2019). Potted plants do not improve indoor air quality. J. Exposure Science &amp; Environmental Epidemiology 30.</li>
-        <li>Gooley J. J. et al. (2011). Exposure to room light before bedtime suppresses melatonin onset and shortens melatonin duration in humans. J. Clin. Endocrinol. Metab. 96(3).</li>
-        <li>Klepeis N. E. et al. (2001). The National Human Activity Pattern Survey (NHAPS). J. Exposure Analysis &amp; Environmental Epidemiology 11.</li>
-        <li>Lee M. S. et al. (2015). Interaction with indoor plants may reduce psychological and physiological stress. J. Physiological Anthropology 34.</li>
-        <li>Li Q. et al. (2009). Effect of phytoncide from trees on human natural killer cell function. Int. J. Immunopathology &amp; Pharmacology 22(4).</li>
-        <li>Nieuwenhuis M. et al. (2014). The relative benefits of green versus lean office space. J. Experimental Psychology: Applied 20(3).</li>
-        <li>Sterling E. M., Arundel A., Sterling T. D. (1985). Criteria for human exposure to humidity in occupied buildings. ASHRAE Transactions 91(1).</li>
-        <li>Terrapin Bright Green (2014). 14 Patterns of Biophilic Design.</li>
-        <li>Ulrich R. S. (1984). View through a window may influence recovery from surgery. Science 224.</li>
-      </ol>
-    </div>
     <div class="ramp" aria-hidden="true"></div>
     <div class="foot"><span>© 2026 PhilaBio</span><span>Biophilic design · Environmental health · Continuing care</span></div>
   </div>
