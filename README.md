@@ -4,7 +4,11 @@ Concept site for PhilaBio: biophilic design, environmental measurement (CO₂, l
 humidity), circadian lighting, plant installation and continuing care.
 
 ## Files
-- `index.html`: the whole site (styles and script inline).
+- `index.html`: home page (hero animation, thesis, about, consultation form).
+- `services.html`: services and the continuing care subscription.
+- `specimens.html`: specimens and vessels (future online store).
+- `evidence.html`: the research behind biophilic design.
+- `assets/site.css`: shared styles for every page.
 - `assets/`: plant and vessel images, rendered from CC0 3D scans.
 
 ## Preview locally
