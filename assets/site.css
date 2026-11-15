@@ -209,3 +209,13 @@ footer .wrap { display: grid; gap: 40px; }
 @media (min-width: 981px) { .hero .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } .hero h1 { font-size: clamp(48px, 5.4vw, 80px); } .hero .copy { max-width: 660px; } }
 @media (max-width: 980px) { .hero .wrap { padding-bottom: 380px; } }
 @media (max-width: 620px) { .hero .wrap { padding-bottom: 340px; } }
+/* home button on inner pages */
+.nav .home { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--rule); color: var(--fg); text-decoration: none; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; transition: border-color .2s; margin-right: auto; margin-left: 4px; }
+.nav .home:hover { border-color: var(--fg); }
+/* menu stays reachable on small screens: it moves to a second, swipeable row */
+@media (max-width: 980px) {
+  .nav .wrap { flex-wrap: wrap; height: auto; padding-block: 12px; row-gap: 10px; }
+  .nav ul { display: flex; order: 3; width: 100%; gap: 22px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav ul a { white-space: nowrap; display: inline-block; padding-block: 6px; }
+}
