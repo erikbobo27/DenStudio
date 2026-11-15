@@ -1,6 +1,6 @@
-# PhiloBio website
+# PhilaBio website
 
-Concept site for PhiloBio: biophilic design, environmental measurement (CO₂, O₂, light,
+Concept site for PhilaBio: biophilic design, environmental measurement (CO₂, light,
 humidity), circadian lighting, plant installation and continuing care.
 
 ## Files
