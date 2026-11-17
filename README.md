@@ -1,14 +1,22 @@
 # PhilaBio website
 
-Concept site for PhilaBio: biophilic design, environmental measurement (CO₂, light,
-humidity), circadian lighting, plant installation and continuing care.
+Site for PhilaBio, with two front doors that share one identity:
+
+- **Plant care** (`index.html`, the main landing page): a subscription where a specialist visits
+  monthly or twice a month to water, trim, repot and fertilize. Light "daylight" theme.
+- **Biophilic design** (`design.html` and its inner pages): environmental measurement (CO₂, light,
+  humidity), circadian lighting, plant installation and continuing care, in the dark lab aesthetic.
+
+A tab bar at the top of every page switches between the two.
 
 ## Files
-- `index.html`: home page (hero animation, thesis, about, consultation form).
+- `index.html`: plant care landing page (included services, plans, how it works, visit report, FAQ, sign-up form).
+- `design.html`: biophilic design home (hero animation, thesis, about, consultation form).
 - `services.html`: services and the continuing care subscription.
 - `specimens.html`: specimens and vessels (future online store).
 - `evidence.html`: the research behind biophilic design.
 - `assets/site.css`: shared styles for every page.
+- `assets/care.css`: the plant care page's daylight theme and sections, loaded after `site.css`.
 - `assets/`: plant and vessel images, rendered from CC0 3D scans.
 
 ## Preview locally
@@ -20,7 +28,7 @@ Open `index.html` in a browser.
 3. Deploy, then add your domain under Custom domains.
 
 ## Not done yet
-- The consultation form shows a message but doesn't send anything. Connect it to a form
+- The plant care sign-up form and the consultation form show a message but doesn't send anything. Connect them to a form
   service (for example Formspree or a Cloudflare Pages Function) before launch.
 - No logo yet: the leaf mark in the header is a placeholder.
-- No location, contact details or prices on purpose.
+- No location, contact details or prices on purpose. Plans say they're quoted by plant count after a walkthrough.
