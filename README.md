@@ -10,7 +10,8 @@ Site for PhilaBio, with two front doors that share one identity:
 A tab bar at the top of every page switches between the two.
 
 ## Files
-- `index.html`: plant care landing page (included services, free air reading banner, plans, who it's for, booking form, FAQ, link into biophilic design).
+- `index.html`: plant care landing page (included services, free air reading banner, plans, who it's for, FAQ, link into biophilic design).
+- `book.html`: plant care booking form (plan, contact details, service address, plant count). `?plan=monthly` or `?plan=twice` preselects the plan.
 - `air.html`: the free room air reading: the seven measurements with healthy ranges for a typical city home.
 - `design.html`: biophilic design home (hero animation, thesis, about, consultation form).
 - `services.html`: services and the continuing care subscription.
@@ -29,7 +30,7 @@ Open `index.html` in a browser.
 3. Deploy, then add your domain under Custom domains.
 
 ## Not done yet
-- The plant care booking form (`index.html#book`) and the consultation form on `design.html` show a message but doesn't send anything. Connect them to a form
+- The plant care booking form (`book.html`) and the consultation form on `design.html` show a message but doesn't send anything. Connect them to a form
   service (for example Formspree or a Cloudflare Pages Function) before launch.
 - No logo yet: the leaf mark in the header is a placeholder.
 - No location, contact details or prices on purpose. Plans say they're quoted by plant count after a walkthrough.
