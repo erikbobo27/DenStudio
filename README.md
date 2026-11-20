@@ -3,7 +3,7 @@
 Site for PhilaBio, with two front doors that share one identity:
 
 - **Plant care** (`index.html`, the main landing page): a subscription where a specialist visits
-  monthly or twice a month to water, trim, repot and fertilize. Light "daylight" theme.
+  monthly or twice a month to water, trim, repot and fertilize. Warm, organic look: soft serif type, cream and moss, rounded shapes.
 - **Biophilic design** (`design.html` and its inner pages): environmental measurement (CO₂, light,
   humidity), circadian lighting, plant installation and continuing care, in the dark lab aesthetic.
 
@@ -11,13 +11,13 @@ A tab bar at the top of every page switches between the two.
 
 ## Files
 - `index.html`: plant care landing page (included services, free air reading banner, plans, who it's for, FAQ, link into biophilic design).
-- `air.html`: the free room air reading: the seven measurements with normal ranges for a Philadelphia home.
+- `air.html`: the free room air reading: the seven measurements with healthy ranges for a typical city home.
 - `design.html`: biophilic design home (hero animation, thesis, about, consultation form).
 - `services.html`: services and the continuing care subscription.
 - `specimens.html`: specimens and vessels (future online store).
 - `evidence.html`: the research behind biophilic design.
 - `assets/site.css`: shared styles for every page.
-- `assets/care.css`: the plant care page's daylight theme and sections, loaded after `site.css`.
+- `assets/care.css`: self-contained styles for the plant care pages (`index.html`, `air.html`).
 - `assets/`: plant and vessel images, rendered from CC0 3D scans.
 
 ## Preview locally
