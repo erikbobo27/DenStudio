@@ -29,7 +29,7 @@ Open `index.html` in a browser.
 3. Deploy, then add your domain under Custom domains.
 
 ## Not done yet
-- Plant care buttons go to the consultation form on `design.html`. That form shows a message but doesn't send anything. Connect it to a form
+- The consultation form on `design.html` shows a message but doesn't send anything. Connect it to a form
   service (for example Formspree or a Cloudflare Pages Function) before launch.
 - No logo yet: the leaf mark in the header is a placeholder.
 - No location, contact details or prices on purpose. Plans say they're quoted by plant count after a walkthrough.
