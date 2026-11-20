@@ -10,7 +10,8 @@ Site for PhilaBio, with two front doors that share one identity:
 A tab bar at the top of every page switches between the two.
 
 ## Files
-- `index.html`: plant care landing page (included services, plans, how it works, visit report, FAQ, sign-up form).
+- `index.html`: plant care landing page (included services, free air reading banner, plans, who it's for, FAQ, link into biophilic design).
+- `air.html`: the free room air reading: the seven measurements with normal ranges for a Philadelphia home.
 - `design.html`: biophilic design home (hero animation, thesis, about, consultation form).
 - `services.html`: services and the continuing care subscription.
 - `specimens.html`: specimens and vessels (future online store).
@@ -28,7 +29,7 @@ Open `index.html` in a browser.
 3. Deploy, then add your domain under Custom domains.
 
 ## Not done yet
-- The plant care sign-up form and the consultation form show a message but doesn't send anything. Connect them to a form
+- Plant care buttons go to the consultation form on `design.html`. That form shows a message but doesn't send anything. Connect it to a form
   service (for example Formspree or a Cloudflare Pages Function) before launch.
 - No logo yet: the leaf mark in the header is a placeholder.
 - No location, contact details or prices on purpose. Plans say they're quoted by plant count after a walkthrough.
