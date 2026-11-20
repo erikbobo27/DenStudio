@@ -113,7 +113,6 @@ section { position: relative; }
 .included { background: var(--sand); }
 .care-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .care-card { background: var(--cream); border-radius: var(--r); padding: 30px 26px 32px; display: grid; gap: 14px; align-content: start; min-width: 0; }
-.care-card:nth-child(even) { margin-top: 40px; }
 .care-card .ic { width: 64px; height: 64px; border-radius: 50%; background: var(--sage-soft); color: var(--moss); display: grid; place-items: center; }
 .care-card .ic svg { width: 34px; height: 34px; }
 .care-card:nth-child(2) .ic { background: #D3E8DC; color: #2B7558; }
@@ -216,7 +215,6 @@ footer a { color: var(--cream); }
   .hero .wrap, .faq .wrap, .to-design .wrap, .air-card { grid-template-columns: minmax(0, 1fr); }
   .garden { max-width: 560px; width: 100%; justify-self: center; }
   .care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .care-card:nth-child(even) { margin-top: 0; }
   .metrics { grid-template-columns: minmax(0, 1fr); }
   .metric:nth-child(n) { background: var(--sand); }
   .metric:nth-child(even) { background: var(--sage-soft); }
@@ -239,12 +237,6 @@ footer a { color: var(--cream); }
 /* tidy-up: quieter lists instead of pill buttons */
 .perks li { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--mute); margin-right: 14px; }
 .perks li::before { content: ""; width: 8px; height: 8px; border-radius: 50% 0 50% 50%; background: var(--moss); transform: rotate(-45deg); }
-.extras { margin-top: clamp(40px, 5vw, 56px); padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); gap: 20px; align-items: start; }
-.extras-h { font: italic 400 21px/1.3 var(--serif); color: var(--forest); font-variation-settings: "SOFT" 100, "WONK" 1; }
-.extras ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.extras li { display: grid; gap: 2px; align-content: start; }
-.extras b { font-weight: 500; font-size: 16px; }
-.extras li span { color: var(--mute); font-size: 14px; }
 .gases { margin: 0; font-size: 15px; color: rgba(247, 242, 232, .85); letter-spacing: .01em; }
 .more { display: inline-flex; gap: 8px; align-items: center; color: var(--glow); font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .more:hover .arr { transform: translateX(3px); }
@@ -268,12 +260,63 @@ footer a { color: var(--cream); }
 .who-card p { color: var(--mute); }
 
 @media (max-width: 980px) {
-  .extras, .addons { grid-template-columns: minmax(0, 1fr); }
-  .extras ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .addons { grid-template-columns: minmax(0, 1fr); }
   .addons ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .extras ul, .addons ul { grid-template-columns: minmax(0, 1fr); }
+  .addons ul { grid-template-columns: minmax(0, 1fr); }
   .addons li { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; }
   .addons .ic { grid-row: span 2; margin: 0; }
+}
+
+/* what's included: two tiers in one family. Core four are big cards; the standard four are compact cards beneath */
+.group-h { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; font: italic 400 22px/1.2 var(--serif); color: var(--forest); font-variation-settings: "SOFT" 100, "WONK" 1; }
+.group-h::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--forest) 18%, transparent); }
+.care-grid + .group-h { margin-top: 40px; }
+.care-card { padding: 34px 28px 36px; box-shadow: 0 1px 0 rgba(24, 39, 29, .04), 0 12px 30px -18px rgba(24, 39, 29, .25); }
+.care-card h3 { font-size: 30px; }
+.std-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.std-card { background: color-mix(in srgb, var(--cream) 72%, transparent); border-radius: 22px; padding: 20px 22px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; }
+.std-card .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--sage-soft); color: var(--moss); display: grid; place-items: center; }
+.std-card .ic svg { width: 26px; height: 26px; }
+.std-card h3 { font-size: 19px; margin-bottom: 4px; }
+.std-card p { color: var(--mute); font-size: 14px; line-height: 1.5; }
+
+/* plan footer with its booking button */
+.plan .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line); margin-top: auto; }
+.plan .foot span { font-size: 14px; color: var(--mute); }
+.plan { grid-template-rows: auto; }
+
+/* booking form */
+.book-card { border-radius: 40px; background: var(--sand); padding: clamp(28px, 4.5vw, 56px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.book-intro { display: grid; gap: 20px; }
+.book-intro .perks { display: grid; gap: 8px; }
+#bookForm { display: grid; gap: 18px; background: var(--cream); border-radius: 28px; padding: clamp(22px, 3vw, 34px); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.f { display: grid; gap: 6px; min-width: 0; }
+.f label, .plan-pick legend { font-size: 14px; font-weight: 500; color: var(--ink); }
+.f label small { font-weight: 400; color: var(--mute); }
+.f input, .f textarea { width: 100%; font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--sand); border: 1.5px solid transparent; border-radius: 14px; padding: 12px 14px; transition: border-color .2s, background .2s; }
+.f input::placeholder, .f textarea::placeholder { color: color-mix(in srgb, var(--mute) 70%, transparent); }
+.f input:focus, .f textarea:focus { outline: none; border-color: var(--moss); background: var(--cream); }
+.f textarea { resize: vertical; min-height: 88px; }
+.plan-pick { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.plan-pick legend { padding: 0; margin-bottom: 8px; }
+.plan-pick label { cursor: pointer; }
+.plan-pick input { position: absolute; opacity: 0; pointer-events: none; }
+.plan-pick span { display: grid; gap: 2px; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--cream); transition: border-color .2s, background .2s; }
+.plan-pick b { font: 400 20px/1.2 var(--serif); font-variation-settings: "SOFT" 100; }
+.plan-pick small { font-size: 13px; color: var(--mute); }
+.plan-pick input:checked + span { border-color: var(--moss); background: var(--sage-soft); }
+.plan-pick input:focus-visible + span { outline: 2px solid var(--terra); outline-offset: 2px; }
+.submit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+#bookNote { font-size: 14px; color: var(--moss); }
+@media (max-width: 980px) {
+  .std-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book-card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .std-grid, .row, .plan-pick { grid-template-columns: minmax(0, 1fr); }
+  .book-card { border-radius: 28px; padding: 22px 16px; }
+  #bookForm { padding: 20px 16px; border-radius: 22px; }
 }
