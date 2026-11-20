@@ -3,7 +3,7 @@
 Site for PhilaBio, with two front doors that share one identity:
 
 - **Plant care** (`index.html`, the main landing page): a subscription where a specialist visits
-  monthly or twice a month to water, trim, repot and fertilize. Warm, organic look: soft serif type, cream and moss, rounded shapes.
+  monthly or twice a month to water, trim, repot and fertilize. Warm, organic look: soft serif type, mint and leaf greens ("Fern" scheme), rounded shapes.
 - **Biophilic design** (`design.html` and its inner pages): environmental measurement (CO₂, light,
   humidity), circadian lighting, plant installation and continuing care, in the dark lab aesthetic.
 

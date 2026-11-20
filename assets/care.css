@@ -1,24 +1,25 @@
-/* PhilaBio plant care. A warm, organic sibling to the biophilic design pages: soft serif headlines, cream and moss,
+/* PhilaBio plant care. A warm, organic sibling to the biophilic design pages: soft serif headlines, mint and leaf greens,
    rounded and arched shapes, and gentle curves between sections. Self-contained: index.html and air.html load only
    this file. The shared identity is the leaf mark, the name, and the Kelvin sunrise gradient used as an accent. */
 :root {
-  --cream: #F7F2E8;
-  --sand: #EFE6D6;
-  --clay: #E3D2BA;
-  --sage: #B7C8A5;
-  --sage-soft: #DFE7D3;
-  --moss: #3E5C45;
-  --forest: #1F3326;
-  --terra: #B9683F;
-  --ink: #1E2A21;
-  --tint1: #F1DCCB;
-  --tint2: #E8EBCB;
-  --tint2-ink: #5E6A2E;
-  --tint3-ink: #7A5A3A;
+  /* "Fern" scheme, chosen 2026-11-19: mint-white ground, leaf greens, a terracotta accent */
+  --cream: #F2F6EE;
+  --sand: #E1EBD9;
+  --clay: #CFDFC2;
+  --sage: #A9C79A;
+  --sage-soft: #DCE9D3;
+  --moss: #2F6B45;
+  --forest: #173A26;
+  --terra: #C46F4A;
+  --ink: #18271D;
+  --tint1: #F3DDD0;
+  --tint2: #E4EFC9;
+  --tint2-ink: #4F6B21;
+  --tint3-ink: #2F6B45;
   --glow: #F4C58C;
-  --night: #0B0F0D;
-  --mute: #5C685E;
-  --line: rgba(30, 42, 33, .12);
+  --night: #0E1B14;
+  --mute: #56685B;
+  --line: rgba(24, 39, 29, .12);
   --kelvin: linear-gradient(90deg, #FF9C4A, #FFE2B8 50%, #CFE3FF);
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
