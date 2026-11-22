@@ -1,6 +1,6 @@
-# PhilaBio website
+# Den Studio website
 
-Site for PhilaBio, with two front doors that share one identity:
+Site for Den Studio, with two front doors that share one identity:
 
 - **Plant care** (`index.html`, the main landing page): a subscription where a specialist visits
   monthly or twice a month to water, trim, repot and fertilize. Warm, organic look: soft serif type, mint and leaf greens ("Fern" scheme), rounded shapes.

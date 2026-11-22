@@ -1,4 +1,4 @@
-/* Sends the booking and consultation forms to PhilaBio's inbox through Formspree.
+/* Sends the booking and consultation forms to Den Studio's inbox through Formspree.
    Paste the form endpoint from formspree.io (e.g. "https://formspree.io/f/abcdwxyz") below.
    While it's empty, the forms validate and confirm but send nothing. */
 window.PB_FORM_ENDPOINT = "https://formspree.io/f/xqpqgzzj";
