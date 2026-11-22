@@ -30,7 +30,8 @@ Open `index.html` in a browser.
 3. Deploy, then add your domain under Custom domains.
 
 ## Not done yet
-- The plant care booking form (`book.html`) and the consultation form on `design.html` show a message but doesn't send anything. Connect them to a form
-  service (for example Formspree or a Cloudflare Pages Function) before launch.
+- Forms: the booking form (`book.html`) and the consultation form (`design.html`) send through Formspree
+  once `PB_FORM_ENDPOINT` in `assets/forms.js` is set to your form's URL (from formspree.io). Until then they
+  validate and confirm but send nothing. Each email's subject says which form it came from.
 - No logo yet: the leaf mark in the header is a placeholder.
-- No location, contact details or prices on purpose. Plans say they're quoted by plant count after a walkthrough.
+- No location, contact details or prices on purpose. Plans say they're quoted by plant count after booking.
