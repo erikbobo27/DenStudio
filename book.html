@@ -30,7 +30,6 @@
       <li><a href="air.html">Air reading</a></li>
       <li><a href="index.html#plans">Plans</a></li>
       <li><a href="index.html#faq">FAQ</a></li>
-      <li><a href="book.html" aria-current="page">Book</a></li>
     </ul>
   </div>
 </nav>
@@ -50,6 +49,7 @@
         </ul>
       </div>
       <form id="bookForm" novalidate>
+        <input type="hidden" name="_subject" value="New plant care booking"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <fieldset class="plan-pick">
           <legend>Choose your plan</legend>
           <label><input type="radio" name="plan" value="Monthly"><span><b>Monthly</b><small>12 visits a year</small></span></label>
@@ -85,6 +85,7 @@
   </div>
 </footer>
 
+<script src="assets/forms.js"></script>
 <script>
 (() => {
   const f = document.getElementById("bookForm"), note = document.getElementById("bookNote");
@@ -92,13 +93,13 @@
   const want = new URLSearchParams(location.search).get("plan");
   const map = { monthly: "Monthly", twice: "Twice monthly" };
   if (map[want]) f.querySelector(`input[name="plan"][value="${map[want]}"]`).checked = true;
-  /* not connected to a form service yet: validates and confirms only */
+  /* validates, then sends to the inbox via assets/forms.js */
   f.addEventListener("submit", e => {
     e.preventDefault();
     const missing = [...f.querySelectorAll("[required]")].filter(i => !i.value.trim());
     if (missing.length) { note.textContent = "Please fill in " + missing.map(i => f.querySelector(`label[for="${i.id}"]`).textContent.toLowerCase()).join(", ") + "."; missing[0].focus(); return; }
     if (!/^\S+@\S+\.\S+$/.test(f.elements.email.value.trim())) { note.textContent = "Please check your email address."; f.elements.email.focus(); return; }
-    note.textContent = "Thanks, " + f.elements.name.value.trim().split(" ")[0] + ". This preview form isn't connected yet, so nothing was sent.";
+    pbSend(f, note, f.elements.name.value.trim().split(" ")[0]);
   });
 })();
 </script>
