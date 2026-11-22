@@ -103,19 +103,18 @@
 <section id="thesis" class="thesis band">
   <div class="wrap">
     <span class="label">Thesis</span>
-    <div class="mismatch">
-      <h2>Your biology is 300,000 years old. <em>Your home is not.</em></h2>
-      <figure class="span" id="span" aria-label="Timeline of modern humans. For about 300,000 years people lived outdoors. Mostly indoor living began roughly 200 years ago, a sliver at the very end.">
-        <div class="axis" aria-hidden="true">
-          <span>300,000 yrs ago</span><span>200,000</span><span>100,000</span><span>Today</span>
-        </div>
-        <div class="track" aria-hidden="true"><i class="out"></i><i class="in"></i></div>
-        <figcaption>
-          <p><span class="label mute">Outdoors</span>Open sky, daylight, moving air and living things. The conditions our bodies were tuned to.</p>
-          <p class="now"><span class="label">Indoors</span>Today we spend about 90% of our time indoors.</p>
-        </figcaption>
-      </figure>
-      <p class="lede">Den Studio designs for the body you actually have.</p>
+    <div class="den">
+      <h2>Every animal builds a den. <em>We build yours.</em></h2>
+      <p class="lede">Every creature shapes its shelter to fit its biology. We do the same for yours.</p>
+      <div class="inputs" id="inputs">
+        <p class="claim">Nature isn't decor. <span>It's an input we can measure and tune.</span></p>
+        <ul class="reads" aria-label="Sample room reading">
+          <li style="--z0:0%;--z1:25%;--v:15%"><span class="label mute">CO₂</span><b>640<small>ppm</small></b><i class="m" aria-hidden="true"><i class="z"></i><i class="d"></i></i><span class="t">Target under 800</span></li>
+          <li style="--z0:40%;--z1:60%;--v:48%"><span class="label mute">Humidity</span><b>48<small>%</small></b><i class="m" aria-hidden="true"><i class="z"></i><i class="d"></i></i><span class="t">Target 40 to 60</span></li>
+          <li style="--z0:25%;--z1:100%;--v:60%"><span class="label mute">Daylight at desk</span><b>1,200<small>lx</small></b><i class="m" aria-hidden="true"><i class="z"></i><i class="d"></i></i><span class="t">Target 500 or more</span></li>
+        </ul>
+        <p class="fine">An illustrative reading from one room. We measure your space before we design it, and again after.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -141,8 +140,8 @@
 <script>
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* thesis timeline: the indoor sliver lights up once it scrolls into view */
-  const span = document.getElementById("span");
+  /* thesis readings: the meters settle once they scroll into view */
+  const span = document.getElementById("inputs");
   if (reduce || !("IntersectionObserver" in window)) span.classList.add("on");
   else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { span.classList.add("on"); o.disconnect(); } }, { threshold: .6 }).observe(span);
   /* consultation form: sent to the inbox via assets/forms.js */
