@@ -40,7 +40,7 @@ section { border-top: 1px solid var(--rule); }
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(7, 9, 10, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
 .mark { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.mark svg { width: 26px; height: 26px; }
+.mark svg { width: 30px; height: 30px; }
 .mark span { font: 600 15px/1 var(--display); font-stretch: 125%; letter-spacing: .32em; }
 .nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
 .nav ul a { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); text-decoration: none; transition: color .2s; }
