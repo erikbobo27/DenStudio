@@ -101,13 +101,19 @@
 <section id="thesis" class="thesis band">
   <div class="wrap">
     <span class="label">Thesis</span>
-    <div class="rise">
-      <blockquote>Human physiology was shaped outdoors, under open sky and among living things. Today the average person spends <b>about 90% of their life indoors</b>. PhilaBio brings back the inputs the body still expects: daylight-shaped light, fresh air, humidity and living green.</blockquote>
-      <div class="stats">
-        <div class="stat"><b>~90%</b><span>of time spent indoors in the US (EPA national activity survey)</span></div>
-        <div class="stat"><b>24 h</b><span>light-dark cycle that sets the body clock and hormone timing</span></div>
-        <div class="stat"><b>40–60%</b><span>humidity range linked to the fewest health risks</span></div>
-      </div>
+    <div class="mismatch">
+      <h2>Your biology is 300,000 years old. <em>Your home is not.</em></h2>
+      <figure class="span" id="span" aria-label="Timeline of modern humans. For about 300,000 years people lived outdoors. Mostly indoor living began roughly 200 years ago, a sliver at the very end.">
+        <div class="axis" aria-hidden="true">
+          <span>300,000 yrs ago</span><span>200,000</span><span>100,000</span><span>Today</span>
+        </div>
+        <div class="track" aria-hidden="true"><i class="out"></i><i class="in"></i></div>
+        <figcaption>
+          <p><span class="label mute">Outdoors</span>Open sky, daylight, moving air and living things. The conditions our bodies were tuned to.</p>
+          <p class="now"><span class="label">Indoors</span>About 200 years. Now roughly 90% of our time, per the EPA.</p>
+        </figcaption>
+      </figure>
+      <p class="lede">PhilaBio designs for the body you actually have.</p>
     </div>
   </div>
 </section>
@@ -133,6 +139,10 @@
 <script>
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* thesis timeline: the indoor sliver lights up once it scrolls into view */
+  const span = document.getElementById("span");
+  if (reduce || !("IntersectionObserver" in window)) span.classList.add("on");
+  else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { span.classList.add("on"); o.disconnect(); } }, { threshold: .6 }).observe(span);
   /* consultation form: not connected to a mail service yet */
   const f = document.getElementById("consult"), note = document.getElementById("formNote");
   f.addEventListener("submit", e => {
