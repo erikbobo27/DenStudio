@@ -31,7 +31,7 @@ Open `index.html` in a browser.
 
 ## Not done yet
 - Forms: the booking form (`book.html`) and the consultation form (`design.html`) send through Formspree
-  once `PB_FORM_ENDPOINT` in `assets/forms.js` is set to your form's URL (from formspree.io). Until then they
-  validate and confirm but send nothing. Each email's subject says which form it came from.
+  to the endpoint set in `PB_FORM_ENDPOINT` (`assets/forms.js`). Each email's subject says which form it came from.
+  Clear the endpoint to turn sending off.
 - No logo yet: the leaf mark in the header is a placeholder.
 - No location, contact details or prices on purpose. Plans say they're quoted by plant count after booking.

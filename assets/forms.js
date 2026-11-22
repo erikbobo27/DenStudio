@@ -1,7 +1,7 @@
 /* Sends the booking and consultation forms to PhilaBio's inbox through Formspree.
    Paste the form endpoint from formspree.io (e.g. "https://formspree.io/f/abcdwxyz") below.
    While it's empty, the forms validate and confirm but send nothing. */
-window.PB_FORM_ENDPOINT = "";
+window.PB_FORM_ENDPOINT = "https://formspree.io/f/xqpqgzzj";
 
 window.pbSend = async (form, note, firstName) => {
   const btn = form.querySelector('button[type="submit"], button:not([type])');
