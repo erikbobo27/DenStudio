@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PhilaBio Biophilic Design</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="PhilaBio designs, measures and maintains biophilic interiors: plants, light, air and water arranged around human biology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+
+<div class="exp" role="navigation" aria-label="PhilaBio services">
+  <div class="wrap">
+    <a href="index.html">Plant care</a>
+    <a href="design.html" aria-current="true">Biophilic design</a>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="design.html" aria-label="PhilaBio biophilic design home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="13" cy="13" r="11.5" opacity=".35"/><path d="M13 23.5V9.5"/><path d="M13 14c-4.5 0-7-2.6-7-7 4.4 0 7 2.5 7 7Z"/><path d="M13 11.5c0-4.2 2.4-6.6 6.6-6.6 0 4.2-2.4 6.6-6.6 6.6Z"/></g></svg>
+      <span>PHILABIO</span>
+    </a>
+    <ul>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="specimens.html">Specimens &amp; vessels</a></li>
+      <li><a href="evidence.html">Evidence</a></li>
+      <li><a href="design.html#about">About</a></li>
+    </ul>
+    <a class="btn" href="design.html#contact">Consultation <span class="arr">→</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="copy">
+      <span class="label">Biophilic design</span>
+      <h1>Living systems for <em>the spaces you live in.</em></h1>
+      <p class="lede">PhilaBio designs, measures and maintains interiors built around human biology: plants, light, air and water, tuned to the way your body actually works.</p>
+      <div class="ctas">
+        <a class="btn" href="#contact">Book a consultation <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="about band">
+  <div class="wrap">
+    <div style="display:grid;gap:28px;align-content:start">
+      <span class="label">About</span>
+      <h2>Nature as infrastructure for human health.</h2>
+      <p class="etym">Biophilia: the inborn pull toward living systems. The term was coined by Erich Fromm and made a scientific hypothesis by E. O. Wilson in 1984.</p>
+    </div>
+    <div class="body rise">
+      <p><strong>Your body runs on signals from its environment.</strong> Light sets your circadian clock, which times sleep, hormones, digestion and alertness. The air you breathe affects how clearly you think. Humidity shapes your airways and skin. Contact with living things measurably lowers stress.</p>
+      <p>Most homes were never designed with any of this in mind. PhilaBio treats these signals as inputs you can tune. We design living systems around them, monitor them if you choose, and keep those systems healthy over time.</p>
+      <p>The approach borrows from biohacking: measure, intervene, measure again. But the tools are older than any gadget: plants chosen for the moisture and natural aromatics they release, lighting that shifts from bright, cool daylight in the morning to warm amber in the evening, balanced humidity, and natural materials. The result is a home that looks like a garden and quietly supports your health.</p>
+      <p><strong>We stay evidence-led.</strong> Where research is strong, we build on it. Where it's early, we're honest. PhilaBio works at the leading edge and draws heavily on new and emerging research, but we will never mislead you about how well an intervention works.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact band" style="background:var(--panel)">
+  <div class="wrap">
+    <div style="display:grid;gap:24px;align-content:start">
+      <span class="label">Consultation</span>
+      <h2>Start with a consultation.</h2>
+      <p class="lede">Tell us about your space and how you live in it. We'll talk through what's possible and where to begin.</p>
+    </div>
+    <form id="consult" novalidate>
+      <div class="row">
+        <div class="f"><label class="label mute" for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="f"><label class="label mute" for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="f"><label class="label mute" for="fSpace">Space</label>
+        <select id="fSpace" name="space"><option>Home</option><option>Home office</option><option>Bedroom</option><option>Whole home</option><option>Workplace</option></select></div>
+      <fieldset class="chips">
+        <legend class="label mute">Interested in</legend>
+        <label><input type="checkbox" id="iMeasure" name="i" value="Monitoring"><span>Air and light monitoring</span></label>
+        <label><input type="checkbox" id="iDesign" name="i" value="Design"><span>Biophilic design</span></label>
+        <label><input type="checkbox" id="iPlants" name="i" value="Plants"><span>Plant installation</span></label>
+        <label><input type="checkbox" id="iWalls" name="i" value="Living walls"><span>Living plant walls</span></label>
+        <label><input type="checkbox" id="iWater" name="i" value="Water features"><span>Water features</span></label>
+        <label><input type="checkbox" id="iLight" name="i" value="Lighting"><span>Circadian lighting</span></label>
+        <label><input type="checkbox" id="iMist" name="i" value="Humidity"><span>Misting and humidity</span></label>
+        <label><input type="checkbox" id="iCare" name="i" value="Care"><span>Ongoing plant care</span></label>
+        <label><input type="checkbox" id="iVessels" name="i" value="Vessels"><span>Vessels</span></label>
+      </fieldset>
+      <div class="f"><label class="label mute" for="fMsg">About your space</label><textarea id="fMsg" name="message" placeholder="Rooms, light, how you use them, any plants you already have"></textarea></div>
+      <div><button class="btn" type="submit">Request consultation <span class="arr">→</span></button></div>
+      <p id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="thesis" class="thesis band">
+  <div class="wrap">
+    <span class="label">Thesis</span>
+    <div class="rise">
+      <blockquote>Human physiology was shaped outdoors, under open sky and among living things. Today the average person spends <b>about 90% of their life indoors</b>. PhilaBio brings back the inputs the body still expects: daylight-shaped light, fresh air, humidity and living green.</blockquote>
+      <div class="stats">
+        <div class="stat"><b>~90%</b><span>of time spent indoors in the US (EPA national activity survey)</span></div>
+        <div class="stat"><b>24 h</b><span>light-dark cycle that sets the body clock and hormone timing</span></div>
+        <div class="stat"><b>40–60%</b><span>humidity range linked to the fewest health risks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bridge band">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <span class="label">Plant care</span>
+      <h2>Already living with plants? Start with care.</h2>
+      <p class="lede">Our plant care subscription covers watering, trimming, repotting and feeding on a monthly or twice-monthly visit. Every visit includes a free room air reading, and every new care customer gets a free biophilic design consultation.</p>
+    </div>
+    <a class="btn ghost" href="index.html">See plant care plans <span class="arr">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ramp" aria-hidden="true"></div>
+    <div class="foot"><span>© 2026 PhilaBio</span><span>Biophilic design · Environmental health · <a href="index.html">Plant care plans</a></span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* consultation form: not connected to a mail service yet */
+  const f = document.getElementById("consult"), note = document.getElementById("formNote");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = f.elements.name.value.trim(), email = f.elements.email.value.trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { note.textContent = "Add your name and a valid email address."; return; }
+    note.textContent = "Thanks, " + name.split(" ")[0] + ". This preview form isn't connected yet, so nothing was sent.";
+  });
+})();
+</script>
+<script src="assets/reel.js"></script>
+</body>
+</html>

@@ -3,128 +3,223 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PhilaBio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="PhilaBio designs, measures and maintains biophilic interiors: plants, light, air and water arranged around human biology.">
+<title>PhilaBio Plant Care</title>
+<meta name="description" content="PhilaBio plant care subscription: a specialist visits monthly or twice a month to water, trim, repot and fertilize every plant in your home or office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&display=swap">
+<link rel="stylesheet" href="assets/care.css">
 </head>
+<body>
+
+<div class="exp" role="navigation" aria-label="PhilaBio services">
+  <div class="wrap"><div class="seg">
+    <a href="index.html" aria-current="true">Plant care</a>
+    <a href="design.html">Biophilic design</a>
+  </div></div>
+</div>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="mark" href="index.html" aria-label="PhilaBio home">
+    <a class="mark" href="index.html" aria-label="PhilaBio plant care home">
       <svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="13" cy="13" r="11.5" opacity=".35"/><path d="M13 23.5V9.5"/><path d="M13 14c-4.5 0-7-2.6-7-7 4.4 0 7 2.5 7 7Z"/><path d="M13 11.5c0-4.2 2.4-6.6 6.6-6.6 0 4.2-2.4 6.6-6.6 6.6Z"/></g></svg>
-      <span>PHILABIO</span>
+      <span>Phila<i>Bio</i></span>
     </a>
     <ul>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="specimens.html">Specimens &amp; vessels</a></li>
-      <li><a href="evidence.html">Evidence</a></li>
-      <li><a href="index.html#about">About</a></li>
+      <li><a href="#included">What's included</a></li>
+      <li><a href="air.html">Air reading</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="book.html">Book</a></li>
     </ul>
-    <a class="btn" href="index.html#contact">Consultation <span class="arr">→</span></a>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <canvas id="field" aria-hidden="true"></canvas>
+<header class="hero solo" id="top">
   <div class="wrap">
     <div class="copy">
-      <span class="label">Biophilic design</span>
-      <h1>Living systems for <em>the spaces you live in.</em></h1>
-      <p class="lede">PhilaBio designs, measures and maintains interiors built around human biology: plants, light, air and water, tuned to the way your body actually works.</p>
+      <span class="eyebrow">Plant care, on a schedule</span>
+      <h1>Your plants, <em>looked after.</em></h1>
+      <p class="lede">Thriving plants, without the upkeep. On a monthly or twice-monthly schedule, our plant specialists handle the watering, pruning, repotting and feeding, so your space stays lush and green without you lifting a finger.</p>
       <div class="ctas">
-        <a class="btn" href="#contact">Book a consultation <span class="arr">→</span></a>
-        <a class="btn ghost" href="services.html">Services</a>
-        <a class="btn ghost" href="evidence.html">See the evidence</a>
+        <a class="btn" href="#plans">See the plans <span class="arr">→</span></a>
       </div>
     </div>
   </div>
 </header>
 
-<section id="thesis" class="thesis band">
+<svg class="curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:var(--cream);color:var(--sand)"><path d="M0 90V45C220 5 460 0 720 30S1180 85 1440 35V90Z"/></svg>
+<section id="included" class="included pad" style="padding-top:clamp(40px,5vw,64px)">
   <div class="wrap">
-    <span class="label">Thesis</span>
-    <div class="rise">
-      <blockquote>Human physiology was shaped outdoors, under open sky and among living things. Today the average person spends <b>about 90% of their life indoors</b>. PhilaBio brings back the inputs the body still expects: daylight-shaped light, fresh air, humidity and living green.</blockquote>
-      <div class="stats">
-        <div class="stat"><b>~90%</b><span>of time spent indoors in the US (EPA national activity survey)</span></div>
-        <div class="stat"><b>24 h</b><span>light-dark cycle that sets the body clock and hormone timing</span></div>
-        <div class="stat"><b>40–60%</b><span>humidity range linked to the fewest health risks</span></div>
+    <div class="head center">
+      <span class="eyebrow">What's included</span>
+      <h2>Everything a plant needs, <em>season after season.</em></h2>
+      <p class="lede">Four core tasks keep indoor plants alive. Four standard checks keep them healthy. All eight happen on every visit.</p>
+    </div>
+    <div class="group-h"><span>The core four</span></div>
+    <div class="care-grid">
+      <article class="care-card">
+        <span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c6 8 10 13.5 10 19a10 10 0 0 1-20 0c0-5.5 4-11 10-19Z"/><path d="M16.5 26.5a5.5 5.5 0 0 0 5.5 5.5" opacity=".6"/></g></svg></span>
+        <h3>Watering</h3>
+        <p>We feel the soil plant by plant and water each one to what it actually needs. No guesswork, no soggy roots.</p>
+      </article>
+      <article class="care-card">
+        <span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="31" r="5"/><circle cx="31" cy="31" r="5"/><path d="M16.5 27.5 32 7M27.5 27.5 12 7"/></g></svg></span>
+        <h3>Trimming</h3>
+        <p>Spent leaves come off and leggy growth is pruned back, so plants fill out and stay the size you love.</p>
+      </article>
+      <article class="care-card">
+        <span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20h26l-3 18H12L9 20Z"/><path d="M7 20h30"/><path d="M22 16V5M17 10l5-5 5 5"/></g></svg></span>
+        <h3>Repotting</h3>
+        <p>When roots outgrow the pot, we move up a size with fresh soil. Where the species allows, we add a biodegradable gel that soaks up extra water and slowly gives it back as the soil dries.</p>
+      </article>
+      <article class="care-card">
+        <span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 38V18"/><path d="M22 24c-6 0-9.5-3.5-9.5-9.5 6 0 9.5 3.4 9.5 9.5Z"/><path d="M22 20.5c0-5.6 3.2-8.8 8.8-8.8 0 5.6-3.2 8.8-8.8 8.8Z"/></g></svg></span>
+        <h3>Fertilizing</h3>
+        <p>Feeding that follows the seasons: more during spring and summer growth, a lighter touch through winter rest.</p>
+      </article>
+    </div>
+    <div class="group-h"><span>Standard on every visit</span></div>
+    <div class="std-grid">
+      <article class="std-card">
+        <span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12c-5 0-8 4-8 9v6c0 5 3.5 9 8 9s8-4 8-9v-6c0-5-3-9-8-9Z"/><path d="M22 12v24M14 22h16"/><path d="M15 10l3 3M29 10l-3 3M8 20h6M30 20h6M9 32l5-2M35 32l-5-2"/></g></svg></span>
+        <div><h3>Pest checks</h3><p>Leaves, stems and soil inspected, and any pests treated early, before they spread.</p></div>
+      </article>
+      <article class="std-card">
+        <span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M34 10C20 10 11 17 11 29c0 1.5.2 3 .5 4.5C14 23 20 17 28 14c-7 4.5-12 10-14 19 1.5.2 2.5.2 3.5.2C29 33 34 24 34 10Z"/><path d="M36 26v6M33 29h6" opacity=".7"/></g></svg></span>
+        <div><h3>Leaf cleaning</h3><p>Dust wiped from every leaf so plants can breathe and catch the light.</p></div>
+      </article>
+      <article class="std-card">
+        <span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M34 16a13 13 0 0 0-23.5-2"/><path d="M10 28a13 13 0 0 0 23.5 2"/><path d="M10 8v6h6M34 36v-6h-6"/></g></svg></span>
+        <div><h3>Rotation</h3><p>Plants turned toward the light so they grow evenly instead of leaning.</p></div>
+      </article>
+      <article class="std-card">
+        <span class="ic"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17h20a5 5 0 1 0-5-5"/><path d="M8 24h28a5 5 0 1 1-5 5"/><path d="M8 31h12"/></g></svg></span>
+        <div><h3>Air quality monitoring</h3><p>A free reading of your room's air, logged so you can see changes over time.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+<svg class="curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sand);color:var(--cream)"><path d="M0 90V35C260 85 520 90 760 55S1200 0 1440 40V90Z"/></svg>
+
+<section id="air" class="air-strip">
+  <div class="wrap">
+    <div class="air-card">
+      <div>
+        <span class="eyebrow">Free with every visit</span>
+        <h3>A breath of <em>fresh data.</em></h3>
+        <p>While we tend your plants, we take a reading of the air they share with you, and log it in your visit notes so you can see how your home breathes through the year.</p>
+      </div>
+      <div class="side">
+        <p class="gases" aria-label="What we measure">CO₂ · VOCs · Humidity · Formaldehyde · PM2.5 · PM10 · TSP</p>
+        <a class="more" href="air.html">What each reading means <span class="arr">→</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="about" class="about band">
+<section id="plans" class="pad">
   <div class="wrap">
-    <div style="display:grid;gap:28px;align-content:start">
-      <span class="label">About</span>
-      <h2>Nature as infrastructure for human health.</h2>
-      <p class="etym">Biophilia: the inborn pull toward living systems. The term was coined by Erich Fromm and made a scientific hypothesis by E. O. Wilson in 1984.</p>
+    <div class="head center">
+      <span class="eyebrow">Plans</span>
+      <h2>Two rhythms. <em>The same full care.</em></h2>
+      <p class="lede">Every plan includes everything above. The only difference is how often we visit. Pricing depends on how many plants you have: book your plan and we'll send you a quote.</p>
     </div>
-    <div class="body rise">
-      <p><strong>Your body runs on signals from its environment.</strong> Light sets your circadian clock, which times sleep, hormones, digestion and alertness. The air you breathe affects how clearly you think. Humidity shapes your airways and skin. Contact with living things measurably lowers stress.</p>
-      <p>Most homes were never designed with any of this in mind. PhilaBio treats these signals as inputs you can tune. We design living systems around them, monitor them if you choose, and keep those systems healthy over time.</p>
-      <p>The approach borrows from biohacking: measure, intervene, measure again. The tools are older than any gadget: plants chosen for transpiration and aromatic compounds, light that follows the sun's colour across the day, water and humidity, and natural materials. The result is a home that looks like a garden and works like a health system.</p>
-      <p><strong>We stay evidence-led.</strong> Where research is strong we build on it. Where it's early, as with much of the phytoncide work, we say so. Where plants can't do the job alone, as with air purification, we tell you what will.</p>
+    <div class="plans">
+      <article class="plan">
+        <div class="top"><h3>Monthly</h3></div>
+        <div class="count"><b>12</b><span>visits a year,<br>one every month</span></div>
+        <p class="best">For hardy collections, and for homes where you're happy to water between visits. Succulents, snake plants, ZZs, money trees.</p>
+        <ul>
+          <li>A health check on every plant</li>
+          <li>Watering, trimming and feeding</li>
+          <li>Repotting when roots need room</li>
+          <li>Pest checks and leaf cleaning</li>
+          <li>A free room air reading</li>
+          <li>Visit notes after each visit</li>
+        </ul>
+        <div class="foot"><span>Priced by plant count</span><a class="btn soft" href="book.html?plan=monthly">Book monthly <span class="arr">→</span></a></div>
+      </article>
+      <article class="plan feat">
+        <div class="top"><h3>Twice monthly</h3><span class="tag">Most hands-off</span></div>
+        <div class="count"><b>24</b><span>visits a year,<br>one every two weeks</span></div>
+        <p class="best">For thirsty tropicals, sunny rooms, and anyone who'd rather never pick up a watering can. Ferns, calatheas, fiddle leaf figs.</p>
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>A visit every two weeks, so you never water</li>
+          <li>Quicker care when pests or stress appear</li>
+        </ul>
+        <div class="foot"><span>Priced by plant count</span><a class="btn" href="book.html?plan=twice">Book twice monthly <span class="arr">→</span></a></div>
+      </article>
+    </div>
+    <div class="addons">
+      <div class="addons-head"><h3>Add to <em>any plan</em></h3><p>Extras you can add whenever you need them.</p></div>
+      <ul>
+        <li><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V14"/><path d="M16 18c-4.5 0-7-2.6-7-7 4.4 0 7 2.5 7 7Z"/><path d="M16 15.5c0-4.2 2.4-6.6 6.6-6.6 0 4.2-2.4 6.6-6.6 6.6Z"/></g></svg></span><b>New plants</b><span>Sourced and placed for your light</span></li>
+        <li><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13h18l-2.5 13h-13L7 13Z"/><path d="M5 13h22"/></g></svg></span><b>Vessels</b><span>Curated planters to suit your space</span></li>
+        <li><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M25 11a10 10 0 1 0 1 7"/><path d="M26 5v6h-6"/></g></svg></span><b>Plant replacement</b><span>If one declines despite our care</span></li>
+        <li><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5c4 5.5 6.5 9 6.5 12.5a6.5 6.5 0 0 1-13 0C9.5 14 12 10.5 16 5Z"/><path d="M5 27h22"/></g></svg></span><b>Vacation watering</b><span>Extra visits while you're away</span></li>
+        <li><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5h12l-2 7h-8l-2-7Z"/><path d="M16 15v2M10 17l-1.5 1.5M22 17l1.5 1.5"/><path d="M11 27c0-3 2-5 5-5s5 2 5 5"/></g></svg></span><b>Grow lights</b><span>For dim corners and dark winters</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact band" style="background:var(--panel)">
+<section class="pad" style="padding-top:0">
   <div class="wrap">
-    <div style="display:grid;gap:24px;align-content:start">
-      <span class="label">Consultation</span>
-      <h2>Start with a consultation.</h2>
-      <p class="lede">Tell us about your space and how you live in it. We'll talk through what's possible and where to begin.</p>
+    <div class="head center">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Wherever <em>plants live.</em></h2>
     </div>
-    <form id="consult" novalidate>
-      <div class="row">
-        <div class="f"><label class="label mute" for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
-        <div class="f"><label class="label mute" for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
-      </div>
-      <div class="f"><label class="label mute" for="fSpace">Space</label>
-        <select id="fSpace" name="space"><option>Home</option><option>Home office</option><option>Bedroom</option><option>Whole home</option><option>Workplace</option></select></div>
-      <fieldset class="chips">
-        <legend class="label mute">Interested in</legend>
-        <label><input type="checkbox" id="iMeasure" name="i" value="Monitoring"><span>Air and light monitoring</span></label>
-        <label><input type="checkbox" id="iDesign" name="i" value="Design"><span>Biophilic design</span></label>
-        <label><input type="checkbox" id="iPlants" name="i" value="Plants"><span>Plant installation</span></label>
-        <label><input type="checkbox" id="iLight" name="i" value="Lighting"><span>Circadian lighting</span></label>
-        <label><input type="checkbox" id="iMist" name="i" value="Humidity"><span>Misting and humidity</span></label>
-        <label><input type="checkbox" id="iCare" name="i" value="Care"><span>Monthly care</span></label>
-        <label><input type="checkbox" id="iVessels" name="i" value="Vessels"><span>Vessels</span></label>
-      </fieldset>
-      <div class="f"><label class="label mute" for="fMsg">About your space</label><textarea id="fMsg" name="message" placeholder="Rooms, light, how you use them, any plants you already have"></textarea></div>
-      <div><button class="btn" type="submit">Request consultation <span class="arr">→</span></button></div>
-      <p id="formNote" role="status"></p>
-    </form>
+    <div class="who">
+      <article class="who-card"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 16 6l11 9"/><path d="M8 13v13h16V13"/><path d="M13 26v-7h6v7"/></g></svg></span><h3>Homes and apartments</h3><p>For collections that have outgrown your routine, or plants you love but keep losing.</p></article>
+      <article class="who-card"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="20" height="22" rx="2"/><path d="M11 10h2M19 10h2M11 15h2M19 15h2M14 27v-5h4v5"/></g></svg></span><h3>Offices and studios</h3><p>Lobby trees, desk plants and shared spaces kept healthy, without anyone on staff having to own it.</p></article>
+      <article class="who-card"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="20" height="15" rx="3"/><path d="M12 10V7h8v3"/><path d="M6 16h20"/></g></svg></span><h3>Frequent travellers</h3><p>With a twice-monthly plan, your plants never notice you were gone.</p></article>
+    </div>
+  </div>
+</section>
+
+<svg class="curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:var(--cream);color:var(--sand)"><path d="M0 90V45C220 5 460 0 720 30S1180 85 1440 35V90Z"/></svg>
+<section id="faq" class="faq pad" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap">
+    <div class="head" style="margin:0">
+      <span class="eyebrow">FAQ</span>
+      <h2>Good <em>questions.</em></h2>
+      <p class="lede">Anything else, add it to the notes when you book and we'll answer with your quote.</p>
+    </div>
+    <div class="qa">
+      <details open><summary>Do I need to be home for visits?</summary><p>No. Most clients share a door code or leave a key. Visits happen in the same window each time, and you get a report when we're done.</p></details>
+      <details><summary>What if a plant dies anyway?</summary><p>We flag decline early in your report and try to recover the plant first. If it can't be saved, we can replace it with the same or a better-suited plant for your light.</p></details>
+      <details><summary>Are soil, fertilizer and tools included?</summary><p>Yes. Soil, fertilizer, pest treatments and tools are part of every visit. New plants and vessels are optional extras.</p></details>
+      <details><summary>What is the aqua gel you repot with?</summary><p>For species that like steady moisture, we add a biodegradable water-retention gel to the new soil. It absorbs excess water so roots don't sit wet, then releases it gradually as the soil dries, which evens out the swings between visits. We skip it for succulents, cacti and other plants that need to dry out fully.</p></details>
+      <details><summary>Is there a contract?</summary><p>No long contract. You can pause for a season, switch between monthly and twice monthly, or cancel.</p></details>
+      <details><summary>Can you take care of plants I already own?</summary><p>That's what the service is for. We care for the plants you have, and can suggest new ones if a spot isn't working.</p></details>
+      <details><summary>Are pets and kids a concern?</summary><p>We use pet-aware treatments and can tell you which of your plants are toxic to cats and dogs, with safe swaps if you want them.</p></details>
+    </div>
+  </div>
+</section>
+<svg class="curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:var(--sand);color:var(--night)"><path d="M0 90V35C260 85 520 90 760 55S1200 0 1440 40V90Z"/></svg>
+
+<section class="to-design pad">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <span class="eyebrow">Biophilic design · free consultation for new members</span>
+      <h2>Ready to design a space <em>around</em> your plants?</h2>
+      <p class="lede">PhilaBio also designs whole living interiors: plants chosen for what they do, circadian lighting, humidity and air monitoring, all tuned to human biology. Every new plant care member gets a free biophilic design consultation, so you can see what's possible when you're ready.</p>
+      <div><a class="btn" href="design.html">Explore biophilic design <span class="arr">→</span></a></div>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="ramp" aria-hidden="true"></div>
-    <div class="foot"><span>© 2026 PhilaBio</span><span>Biophilic design · Environmental health · Continuing care</span></div>
+    <a class="mark" href="index.html" aria-label="PhilaBio plant care home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="13" cy="13" r="11.5" opacity=".35"/><path d="M13 23.5V9.5"/><path d="M13 14c-4.5 0-7-2.6-7-7 4.4 0 7 2.5 7 7Z"/><path d="M13 11.5c0-4.2 2.4-6.6 6.6-6.6 0 4.2-2.4 6.6-6.6 6.6Z"/></g></svg>
+      <span>Phila<i>Bio</i></span>
+    </a>
+    <span>© 2026 PhilaBio · Plant care subscriptions · <a href="design.html">Biophilic design</a></span>
   </div>
 </footer>
 
-<script>
-(() => {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* consultation form: not connected to a mail service yet */
-  const f = document.getElementById("consult"), note = document.getElementById("formNote");
-  f.addEventListener("submit", e => {
-    e.preventDefault();
-    const name = f.elements.name.value.trim(), email = f.elements.email.value.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { note.textContent = "Add your name and a valid email address."; return; }
-    note.textContent = "Thanks, " + name.split(" ")[0] + ". This preview form isn't connected yet, so nothing was sent.";
-  });
-})();
-</script>
-<script src="assets/reel.js"></script>
 </body>
 </html>

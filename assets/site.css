@@ -220,3 +220,14 @@ footer .wrap { display: grid; gap: 40px; }
   .nav ul a { white-space: nowrap; display: inline-block; padding-block: 6px; }
 }
 .hero + section { border-top: 0; }
+
+/* experience tabs: plant care and biophilic design share one identity but are two front doors */
+.exp { background: var(--void); border-bottom: 1px solid var(--rule); }
+.exp .wrap { display: flex; gap: 4px; height: 38px; align-items: stretch; }
+.exp a { display: inline-flex; align-items: center; padding: 0 14px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); text-decoration: none; border-bottom: 2px solid transparent; transition: color .2s; }
+.exp a:first-child { padding-left: 0; }
+.exp a:hover { color: var(--fg); }
+.exp a[aria-current] { color: var(--fg); border-image: var(--kelvin) 1; }
+.foot a { color: inherit; }
+.foot a:hover { color: var(--fg); }
+.bridge .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px; }
