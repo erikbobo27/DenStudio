@@ -70,15 +70,29 @@ section { border-top: 1px solid var(--rule); }
 .spec .note { padding: 10px 16px; font: 400 11px/1.5 var(--mono); color: var(--mute); }
 .ramp { height: 2px; background: var(--kelvin); }
 
-/* thesis */
+/* thesis: the evolutionary mismatch, drawn to scale */
 .thesis .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
-.thesis blockquote { margin: 0; font: 400 clamp(26px, 3.4vw, 44px)/1.18 var(--display); font-stretch: 104%; letter-spacing: -.01em; text-wrap: balance; }
-.thesis blockquote b { font-weight: 500; color: var(--k-mid); }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--rule); }
-.stat { padding: 24px 24px 0 0; display: grid; gap: 8px; }
-.stat + .stat { padding-left: 24px; border-left: 1px solid var(--rule); }
-.stat b { font: 500 clamp(36px, 4.4vw, 56px)/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; }
-.stat span { color: var(--mute); font-size: 14px; }
+.mismatch { display: grid; gap: clamp(40px, 6vw, 64px); min-width: 0; }
+.mismatch h2 em { font-style: normal; color: var(--mute); transition: color 1.2s; }
+.mismatch:has(.span.on) h2 em { color: var(--k-mid); }
+.span { margin: 0; display: grid; gap: 14px; }
+.span .axis { position: relative; height: 11px; font: 400 11px/1 var(--mono); letter-spacing: .06em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.span .axis span { position: absolute; top: 0; white-space: nowrap; }
+.span .axis span:nth-child(1) { left: 0; }
+.span .axis span:nth-child(2) { left: 33.333%; transform: translateX(-50%); }
+.span .axis span:nth-child(3) { left: 66.667%; transform: translateX(-50%); }
+.span .axis span:nth-child(4) { right: 0; }
+.span .track { position: relative; height: 44px; display: flex; border: 1px solid var(--rule); }
+.span .out { flex: 1; background: repeating-linear-gradient(90deg, rgba(159, 191, 174, .22) 0 1px, transparent 1px 8px); }
+/* 200 of 300,000 years is under 0.1% of the bar; kept at 3px so it stays visible */
+.span .in { position: relative; width: 3px; background: var(--rule); transition: background .8s, box-shadow 1.6s; }
+.span.on .in { background: var(--k-mid); box-shadow: 0 0 10px 2px rgba(255, 156, 74, .75), 0 0 36px 8px rgba(255, 156, 74, .3); }
+.span figcaption { display: flex; justify-content: space-between; gap: 32px; padding-top: 10px; }
+.span figcaption p { display: grid; gap: 8px; max-width: 34ch; font-size: 14px; text-wrap: pretty; color: var(--mute); }
+.span figcaption .now { text-align: right; color: var(--fg); opacity: .35; transition: opacity 1.2s .4s; }
+.span.on figcaption .now { opacity: 1; }
+.span figcaption .now .label { color: var(--k-mid); }
+.mismatch > .lede { color: var(--fg); }
 
 /* evidence */
 .evidence { background: var(--panel); }
@@ -174,15 +188,16 @@ footer .wrap { display: grid; gap: 40px; }
   .nav .btn { display: none; }
   .grid, .phases, .shelf, .row { grid-template-columns: minmax(0, 1fr); }
   .phase, .phase + .phase { padding-left: 0; border-left: 0; }
-  .stats { grid-template-columns: minmax(0, 1fr); }
-  .stat, .stat + .stat { padding-left: 0; border-left: 0; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+  .span .axis span:nth-child(2), .span .axis span:nth-child(3) { display: none; }
+  .span figcaption { flex-direction: column; gap: 20px; }
+  .span figcaption .now { text-align: left; }
   .refs { columns: 1; }
   .sp { grid-template-rows: 240px auto; }
   .sp img { max-height: 210px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sp img, .btn .arr { transition: none; }
+  .sp img, .btn .arr, .span *, .mismatch h2 em { transition: none; }
 }
 
 /* evidence page */
