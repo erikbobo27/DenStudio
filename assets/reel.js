@@ -1,4 +1,4 @@
-/* PhilaBio hero: the light-sensing cells of the retina.
+/* Den Studio hero: the light-sensing cells of the retina.
    One long, slow shot. A small set of retinal ganglion cells contain melanopsin, a pigment that measures
    ambient light and reports it to the brain's master clock. The longer the visitor watches, the brighter and
    cooler the light becomes, like a sunrise: the photoreceptor mosaic wakes up, the melanopsin cells glow,
