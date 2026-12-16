@@ -91,6 +91,13 @@ section { border-top: 1px solid var(--rule); }
 .reads .t { font: 400 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--mute); }
 .inputs .fine { margin-top: 14px; font-size: 13px; color: var(--mute); max-width: 60ch; }
 
+/* specimens: out-of-stock notice */
+.stock { margin-top: 56px; padding: 40px; border: 1px solid var(--rule); display: grid; gap: 16px; justify-items: start; max-width: 720px; }
+.stock h2 { font: 500 clamp(26px, 3vw, 36px)/1.1 var(--display); letter-spacing: -.01em; }
+.stock p { color: var(--mute); max-width: 56ch; }
+.stock .btn { margin-top: 8px; }
+@media (max-width: 600px) { .stock { padding: 24px; } }
+
 /* evidence */
 .evidence { background: var(--panel); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
