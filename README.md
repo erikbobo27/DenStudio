@@ -24,14 +24,10 @@ A tab bar at the top of every page switches between the two.
 ## Preview locally
 Open `index.html` in a browser.
 
-## Going live on Cloudflare Pages
-1. In Cloudflare, go to Workers & Pages, then Create, then Pages, then Connect to Git, and pick this repository.
-2. Framework preset: None. Build command: leave empty. Output directory: `/`.
-3. Deploy, then add your domain under Custom domains.
-
-## Not done yet
-- Forms: the booking form (`book.html`) and the consultation form (`design.html`) send through Formspree
-  to the endpoint set in `PB_FORM_ENDPOINT` (`assets/forms.js`). Each email's subject says which form it came from.
-  Clear the endpoint to turn sending off.
-- No logo yet: the leaf mark in the header is a placeholder.
-- No location, contact details or prices on purpose. Plans say they're quoted by plant count after booking.
+## Hosting
+The site is served by GitHub Pages from the `main` branch at https://denstudiodesign.com.
+- `CNAME` holds the custom domain. Keep it in the repository root.
+- `.nojekyll` tells Pages to serve the files as they are.
+- `sitemap.xml` and `robots.txt` help search engines. Add new pages to `sitemap.xml`.
+- `404.html` is the page shown for a missing address.
+- Share previews use `assets/share/plant-care.png` and `assets/share/biophilic-design.png` (1200 by 630).
